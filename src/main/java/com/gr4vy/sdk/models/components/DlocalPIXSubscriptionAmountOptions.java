@@ -17,14 +17,13 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 public class DlocalPIXSubscriptionAmountOptions {
     /**
-     * Indicates the amount type unit for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
+     * Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
      */
     @JsonProperty("type")
     private DlocalPIXSubscriptionAmountOptionsType type;
 
     /**
-     * Fixed subscription amount in local currency. Required only for fixed amount subscriptions depending
-     * on the payment method.
+     * Fixed subscription amount in local currency. Required only for fixed amount subscriptions.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("value")
@@ -56,7 +55,7 @@ public class DlocalPIXSubscriptionAmountOptions {
     }
 
     /**
-     * Indicates the amount type unit for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
+     * Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
      */
     @JsonIgnore
     public DlocalPIXSubscriptionAmountOptionsType type() {
@@ -64,8 +63,7 @@ public class DlocalPIXSubscriptionAmountOptions {
     }
 
     /**
-     * Fixed subscription amount in local currency. Required only for fixed amount subscriptions depending
-     * on the payment method.
+     * Fixed subscription amount in local currency. Required only for fixed amount subscriptions.
      */
     @JsonIgnore
     public JsonNullable<String> value() {
@@ -86,7 +84,7 @@ public class DlocalPIXSubscriptionAmountOptions {
 
 
     /**
-     * Indicates the amount type unit for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
+     * Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
      */
     public DlocalPIXSubscriptionAmountOptions withType(DlocalPIXSubscriptionAmountOptionsType type) {
         Utils.checkNotNull(type, "type");
@@ -95,8 +93,7 @@ public class DlocalPIXSubscriptionAmountOptions {
     }
 
     /**
-     * Fixed subscription amount in local currency. Required only for fixed amount subscriptions depending
-     * on the payment method.
+     * Fixed subscription amount in local currency. Required only for fixed amount subscriptions.
      */
     public DlocalPIXSubscriptionAmountOptions withValue(String value) {
         Utils.checkNotNull(value, "value");
@@ -105,8 +102,7 @@ public class DlocalPIXSubscriptionAmountOptions {
     }
 
     /**
-     * Fixed subscription amount in local currency. Required only for fixed amount subscriptions depending
-     * on the payment method.
+     * Fixed subscription amount in local currency. Required only for fixed amount subscriptions.
      */
     public DlocalPIXSubscriptionAmountOptions withValue(JsonNullable<String> value) {
         Utils.checkNotNull(value, "value");
@@ -177,7 +173,7 @@ public class DlocalPIXSubscriptionAmountOptions {
 
 
         /**
-         * Indicates the amount type unit for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
+         * Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
          */
         public Builder type(DlocalPIXSubscriptionAmountOptionsType type) {
             Utils.checkNotNull(type, "type");
@@ -187,8 +183,7 @@ public class DlocalPIXSubscriptionAmountOptions {
 
 
         /**
-         * Fixed subscription amount in local currency. Required only for fixed amount subscriptions depending
-         * on the payment method.
+         * Fixed subscription amount in local currency. Required only for fixed amount subscriptions.
          */
         public Builder value(String value) {
             Utils.checkNotNull(value, "value");
@@ -197,8 +192,7 @@ public class DlocalPIXSubscriptionAmountOptions {
         }
 
         /**
-         * Fixed subscription amount in local currency. Required only for fixed amount subscriptions depending
-         * on the payment method.
+         * Fixed subscription amount in local currency. Required only for fixed amount subscriptions.
          */
         public Builder value(JsonNullable<String> value) {
             Utils.checkNotNull(value, "value");

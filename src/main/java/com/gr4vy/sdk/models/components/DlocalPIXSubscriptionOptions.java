@@ -17,6 +17,22 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 public class DlocalPIXSubscriptionOptions {
     /**
+     * Defines subscription start date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+     * specified, the default is the current date.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("start_date")
+    private JsonNullable<String> startDate;
+
+    /**
+     * Defines subscription expiration date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+     * provided, the subscription will not expire.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("end_date")
+    private JsonNullable<String> endDate;
+
+    /**
      * Passes `subscription.amount` to the dLocal API for those connectors that need it.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -28,44 +44,46 @@ public class DlocalPIXSubscriptionOptions {
      * `QUARTERLY`, `SEMI_ANNUAL`, `ANNUAL`.
      */
     @JsonProperty("frequency")
-    private Frequency frequency;
-
-    /**
-     * Defines subscription start date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-     * specified, The default is the current date.
-     */
-    @JsonInclude(Include.NON_ABSENT)
-    @JsonProperty("start_date")
-    private JsonNullable<String> startDate;
-
-    /**
-     * Defines subscription expiration date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-     * provided, the subscription will not expire.
-     */
-    @JsonInclude(Include.NON_ABSENT)
-    @JsonProperty("end_date")
-    private JsonNullable<String> endDate;
+    private DlocalPIXSubscriptionOptionsFrequency frequency;
 
     @JsonCreator
     public DlocalPIXSubscriptionOptions(
-            @JsonProperty("amount") JsonNullable<? extends DlocalPIXSubscriptionAmountOptions> amount,
-            @JsonProperty("frequency") Frequency frequency,
             @JsonProperty("start_date") JsonNullable<String> startDate,
-            @JsonProperty("end_date") JsonNullable<String> endDate) {
-        Utils.checkNotNull(amount, "amount");
-        Utils.checkNotNull(frequency, "frequency");
+            @JsonProperty("end_date") JsonNullable<String> endDate,
+            @JsonProperty("amount") JsonNullable<? extends DlocalPIXSubscriptionAmountOptions> amount,
+            @JsonProperty("frequency") DlocalPIXSubscriptionOptionsFrequency frequency) {
         Utils.checkNotNull(startDate, "startDate");
         Utils.checkNotNull(endDate, "endDate");
-        this.amount = amount;
-        this.frequency = frequency;
+        Utils.checkNotNull(amount, "amount");
+        Utils.checkNotNull(frequency, "frequency");
         this.startDate = startDate;
         this.endDate = endDate;
+        this.amount = amount;
+        this.frequency = frequency;
     }
     
     public DlocalPIXSubscriptionOptions(
-            Frequency frequency) {
-        this(JsonNullable.undefined(), frequency, JsonNullable.undefined(),
-            JsonNullable.undefined());
+            DlocalPIXSubscriptionOptionsFrequency frequency) {
+        this(JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
+            frequency);
+    }
+
+    /**
+     * Defines subscription start date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+     * specified, the default is the current date.
+     */
+    @JsonIgnore
+    public JsonNullable<String> startDate() {
+        return startDate;
+    }
+
+    /**
+     * Defines subscription expiration date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+     * provided, the subscription will not expire.
+     */
+    @JsonIgnore
+    public JsonNullable<String> endDate() {
+        return endDate;
     }
 
     /**
@@ -82,32 +100,54 @@ public class DlocalPIXSubscriptionOptions {
      * `QUARTERLY`, `SEMI_ANNUAL`, `ANNUAL`.
      */
     @JsonIgnore
-    public Frequency frequency() {
+    public DlocalPIXSubscriptionOptionsFrequency frequency() {
         return frequency;
-    }
-
-    /**
-     * Defines subscription start date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-     * specified, The default is the current date.
-     */
-    @JsonIgnore
-    public JsonNullable<String> startDate() {
-        return startDate;
-    }
-
-    /**
-     * Defines subscription expiration date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-     * provided, the subscription will not expire.
-     */
-    @JsonIgnore
-    public JsonNullable<String> endDate() {
-        return endDate;
     }
 
     public static Builder builder() {
         return new Builder();
     }
 
+
+    /**
+     * Defines subscription start date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+     * specified, the default is the current date.
+     */
+    public DlocalPIXSubscriptionOptions withStartDate(String startDate) {
+        Utils.checkNotNull(startDate, "startDate");
+        this.startDate = JsonNullable.of(startDate);
+        return this;
+    }
+
+    /**
+     * Defines subscription start date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+     * specified, the default is the current date.
+     */
+    public DlocalPIXSubscriptionOptions withStartDate(JsonNullable<String> startDate) {
+        Utils.checkNotNull(startDate, "startDate");
+        this.startDate = startDate;
+        return this;
+    }
+
+    /**
+     * Defines subscription expiration date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+     * provided, the subscription will not expire.
+     */
+    public DlocalPIXSubscriptionOptions withEndDate(String endDate) {
+        Utils.checkNotNull(endDate, "endDate");
+        this.endDate = JsonNullable.of(endDate);
+        return this;
+    }
+
+    /**
+     * Defines subscription expiration date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+     * provided, the subscription will not expire.
+     */
+    public DlocalPIXSubscriptionOptions withEndDate(JsonNullable<String> endDate) {
+        Utils.checkNotNull(endDate, "endDate");
+        this.endDate = endDate;
+        return this;
+    }
 
     /**
      * Passes `subscription.amount` to the dLocal API for those connectors that need it.
@@ -131,49 +171,9 @@ public class DlocalPIXSubscriptionOptions {
      * Indicates the frequency unit for the subscription. Allowed values are: `WEEKLY`, `MONTHLY`,
      * `QUARTERLY`, `SEMI_ANNUAL`, `ANNUAL`.
      */
-    public DlocalPIXSubscriptionOptions withFrequency(Frequency frequency) {
+    public DlocalPIXSubscriptionOptions withFrequency(DlocalPIXSubscriptionOptionsFrequency frequency) {
         Utils.checkNotNull(frequency, "frequency");
         this.frequency = frequency;
-        return this;
-    }
-
-    /**
-     * Defines subscription start date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-     * specified, The default is the current date.
-     */
-    public DlocalPIXSubscriptionOptions withStartDate(String startDate) {
-        Utils.checkNotNull(startDate, "startDate");
-        this.startDate = JsonNullable.of(startDate);
-        return this;
-    }
-
-    /**
-     * Defines subscription start date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-     * specified, The default is the current date.
-     */
-    public DlocalPIXSubscriptionOptions withStartDate(JsonNullable<String> startDate) {
-        Utils.checkNotNull(startDate, "startDate");
-        this.startDate = startDate;
-        return this;
-    }
-
-    /**
-     * Defines subscription expiration date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-     * provided, the subscription will not expire.
-     */
-    public DlocalPIXSubscriptionOptions withEndDate(String endDate) {
-        Utils.checkNotNull(endDate, "endDate");
-        this.endDate = JsonNullable.of(endDate);
-        return this;
-    }
-
-    /**
-     * Defines subscription expiration date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-     * provided, the subscription will not expire.
-     */
-    public DlocalPIXSubscriptionOptions withEndDate(JsonNullable<String> endDate) {
-        Utils.checkNotNull(endDate, "endDate");
-        this.endDate = endDate;
         return this;
     }
 
@@ -187,41 +187,83 @@ public class DlocalPIXSubscriptionOptions {
         }
         DlocalPIXSubscriptionOptions other = (DlocalPIXSubscriptionOptions) o;
         return 
-            Utils.enhancedDeepEquals(this.amount, other.amount) &&
-            Utils.enhancedDeepEquals(this.frequency, other.frequency) &&
             Utils.enhancedDeepEquals(this.startDate, other.startDate) &&
-            Utils.enhancedDeepEquals(this.endDate, other.endDate);
+            Utils.enhancedDeepEquals(this.endDate, other.endDate) &&
+            Utils.enhancedDeepEquals(this.amount, other.amount) &&
+            Utils.enhancedDeepEquals(this.frequency, other.frequency);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            amount, frequency, startDate,
-            endDate);
+            startDate, endDate, amount,
+            frequency);
     }
     
     @Override
     public String toString() {
         return Utils.toString(DlocalPIXSubscriptionOptions.class,
-                "amount", amount,
-                "frequency", frequency,
                 "startDate", startDate,
-                "endDate", endDate);
+                "endDate", endDate,
+                "amount", amount,
+                "frequency", frequency);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private JsonNullable<? extends DlocalPIXSubscriptionAmountOptions> amount = JsonNullable.undefined();
-
-        private Frequency frequency;
-
         private JsonNullable<String> startDate = JsonNullable.undefined();
 
         private JsonNullable<String> endDate = JsonNullable.undefined();
 
+        private JsonNullable<? extends DlocalPIXSubscriptionAmountOptions> amount = JsonNullable.undefined();
+
+        private DlocalPIXSubscriptionOptionsFrequency frequency;
+
         private Builder() {
           // force use of static builder() method
+        }
+
+
+        /**
+         * Defines subscription start date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+         * specified, the default is the current date.
+         */
+        public Builder startDate(String startDate) {
+            Utils.checkNotNull(startDate, "startDate");
+            this.startDate = JsonNullable.of(startDate);
+            return this;
+        }
+
+        /**
+         * Defines subscription start date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+         * specified, the default is the current date.
+         */
+        public Builder startDate(JsonNullable<String> startDate) {
+            Utils.checkNotNull(startDate, "startDate");
+            this.startDate = startDate;
+            return this;
+        }
+
+
+        /**
+         * Defines subscription expiration date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+         * provided, the subscription will not expire.
+         */
+        public Builder endDate(String endDate) {
+            Utils.checkNotNull(endDate, "endDate");
+            this.endDate = JsonNullable.of(endDate);
+            return this;
+        }
+
+        /**
+         * Defines subscription expiration date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not
+         * provided, the subscription will not expire.
+         */
+        public Builder endDate(JsonNullable<String> endDate) {
+            Utils.checkNotNull(endDate, "endDate");
+            this.endDate = endDate;
+            return this;
         }
 
 
@@ -248,59 +290,17 @@ public class DlocalPIXSubscriptionOptions {
          * Indicates the frequency unit for the subscription. Allowed values are: `WEEKLY`, `MONTHLY`,
          * `QUARTERLY`, `SEMI_ANNUAL`, `ANNUAL`.
          */
-        public Builder frequency(Frequency frequency) {
+        public Builder frequency(DlocalPIXSubscriptionOptionsFrequency frequency) {
             Utils.checkNotNull(frequency, "frequency");
             this.frequency = frequency;
-            return this;
-        }
-
-
-        /**
-         * Defines subscription start date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-         * specified, The default is the current date.
-         */
-        public Builder startDate(String startDate) {
-            Utils.checkNotNull(startDate, "startDate");
-            this.startDate = JsonNullable.of(startDate);
-            return this;
-        }
-
-        /**
-         * Defines subscription start date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-         * specified, The default is the current date.
-         */
-        public Builder startDate(JsonNullable<String> startDate) {
-            Utils.checkNotNull(startDate, "startDate");
-            this.startDate = startDate;
-            return this;
-        }
-
-
-        /**
-         * Defines subscription expiration date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-         * provided, the subscription will not expire.
-         */
-        public Builder endDate(String endDate) {
-            Utils.checkNotNull(endDate, "endDate");
-            this.endDate = JsonNullable.of(endDate);
-            return this;
-        }
-
-        /**
-         * Defines subscription expiration date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not
-         * provided, the subscription will not expire.
-         */
-        public Builder endDate(JsonNullable<String> endDate) {
-            Utils.checkNotNull(endDate, "endDate");
-            this.endDate = endDate;
             return this;
         }
 
         public DlocalPIXSubscriptionOptions build() {
 
             return new DlocalPIXSubscriptionOptions(
-                amount, frequency, startDate,
-                endDate);
+                startDate, endDate, amount,
+                frequency);
         }
 
     }
