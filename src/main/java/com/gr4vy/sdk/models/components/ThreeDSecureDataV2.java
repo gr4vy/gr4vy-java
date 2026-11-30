@@ -17,18 +17,6 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 public class ThreeDSecureDataV2 {
     /**
-     * The cardholder authentication value or AAV.
-     */
-    @JsonProperty("cavv")
-    private String cavv;
-
-    /**
-     * The ecommerce indicator for the 3DS transaction.
-     */
-    @JsonProperty("eci")
-    private String eci;
-
-    /**
      * The version of 3-D Secure that was used.
      */
     @JsonProperty("version")
@@ -49,6 +37,21 @@ public class ThreeDSecureDataV2 {
     private JsonNullable<? extends CardScheme> scheme;
 
     /**
+     * The cardholder authentication value or AAV. May be null or omitted when `directory_response` is `I`.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("cavv")
+    private JsonNullable<String> cavv;
+
+    /**
+     * The ecommerce indicator for the 3DS transaction. May be null or omitted when `directory_response` is
+     * `I`.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("eci")
+    private JsonNullable<String> eci;
+
+    /**
      * The transaction status after a the 3DS challenge. This will be null in case of a frictionless 3DS
      * flow.
      */
@@ -57,61 +60,43 @@ public class ThreeDSecureDataV2 {
     private JsonNullable<String> authenticationResponse;
 
     /**
-     * The transaction identifier.
+     * The transaction identifier. May be null or omitted when `directory_response` is `I`.
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("directory_transaction_id")
-    private String directoryTransactionId;
+    private JsonNullable<String> directoryTransactionId;
 
     @JsonCreator
     public ThreeDSecureDataV2(
-            @JsonProperty("cavv") String cavv,
-            @JsonProperty("eci") String eci,
             @JsonProperty("version") String version,
             @JsonProperty("directory_response") String directoryResponse,
             @JsonProperty("scheme") JsonNullable<? extends CardScheme> scheme,
+            @JsonProperty("cavv") JsonNullable<String> cavv,
+            @JsonProperty("eci") JsonNullable<String> eci,
             @JsonProperty("authentication_response") JsonNullable<String> authenticationResponse,
-            @JsonProperty("directory_transaction_id") String directoryTransactionId) {
-        Utils.checkNotNull(cavv, "cavv");
-        Utils.checkNotNull(eci, "eci");
+            @JsonProperty("directory_transaction_id") JsonNullable<String> directoryTransactionId) {
         Utils.checkNotNull(version, "version");
         Utils.checkNotNull(directoryResponse, "directoryResponse");
         Utils.checkNotNull(scheme, "scheme");
+        Utils.checkNotNull(cavv, "cavv");
+        Utils.checkNotNull(eci, "eci");
         Utils.checkNotNull(authenticationResponse, "authenticationResponse");
         Utils.checkNotNull(directoryTransactionId, "directoryTransactionId");
-        this.cavv = cavv;
-        this.eci = eci;
         this.version = version;
         this.directoryResponse = directoryResponse;
         this.scheme = scheme;
+        this.cavv = cavv;
+        this.eci = eci;
         this.authenticationResponse = authenticationResponse;
         this.directoryTransactionId = directoryTransactionId;
     }
     
     public ThreeDSecureDataV2(
-            String cavv,
-            String eci,
             String version,
-            String directoryResponse,
-            String directoryTransactionId) {
-        this(cavv, eci, version,
-            directoryResponse, JsonNullable.undefined(), JsonNullable.undefined(),
-            directoryTransactionId);
-    }
-
-    /**
-     * The cardholder authentication value or AAV.
-     */
-    @JsonIgnore
-    public String cavv() {
-        return cavv;
-    }
-
-    /**
-     * The ecommerce indicator for the 3DS transaction.
-     */
-    @JsonIgnore
-    public String eci() {
-        return eci;
+            String directoryResponse) {
+        this(version, directoryResponse, JsonNullable.undefined(),
+            JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
+            JsonNullable.undefined());
     }
 
     /**
@@ -141,6 +126,23 @@ public class ThreeDSecureDataV2 {
     }
 
     /**
+     * The cardholder authentication value or AAV. May be null or omitted when `directory_response` is `I`.
+     */
+    @JsonIgnore
+    public JsonNullable<String> cavv() {
+        return cavv;
+    }
+
+    /**
+     * The ecommerce indicator for the 3DS transaction. May be null or omitted when `directory_response` is
+     * `I`.
+     */
+    @JsonIgnore
+    public JsonNullable<String> eci() {
+        return eci;
+    }
+
+    /**
      * The transaction status after a the 3DS challenge. This will be null in case of a frictionless 3DS
      * flow.
      */
@@ -150,10 +152,10 @@ public class ThreeDSecureDataV2 {
     }
 
     /**
-     * The transaction identifier.
+     * The transaction identifier. May be null or omitted when `directory_response` is `I`.
      */
     @JsonIgnore
-    public String directoryTransactionId() {
+    public JsonNullable<String> directoryTransactionId() {
         return directoryTransactionId;
     }
 
@@ -161,24 +163,6 @@ public class ThreeDSecureDataV2 {
         return new Builder();
     }
 
-
-    /**
-     * The cardholder authentication value or AAV.
-     */
-    public ThreeDSecureDataV2 withCavv(String cavv) {
-        Utils.checkNotNull(cavv, "cavv");
-        this.cavv = cavv;
-        return this;
-    }
-
-    /**
-     * The ecommerce indicator for the 3DS transaction.
-     */
-    public ThreeDSecureDataV2 withEci(String eci) {
-        Utils.checkNotNull(eci, "eci");
-        this.eci = eci;
-        return this;
-    }
 
     /**
      * The version of 3-D Secure that was used.
@@ -218,6 +202,44 @@ public class ThreeDSecureDataV2 {
     }
 
     /**
+     * The cardholder authentication value or AAV. May be null or omitted when `directory_response` is `I`.
+     */
+    public ThreeDSecureDataV2 withCavv(String cavv) {
+        Utils.checkNotNull(cavv, "cavv");
+        this.cavv = JsonNullable.of(cavv);
+        return this;
+    }
+
+    /**
+     * The cardholder authentication value or AAV. May be null or omitted when `directory_response` is `I`.
+     */
+    public ThreeDSecureDataV2 withCavv(JsonNullable<String> cavv) {
+        Utils.checkNotNull(cavv, "cavv");
+        this.cavv = cavv;
+        return this;
+    }
+
+    /**
+     * The ecommerce indicator for the 3DS transaction. May be null or omitted when `directory_response` is
+     * `I`.
+     */
+    public ThreeDSecureDataV2 withEci(String eci) {
+        Utils.checkNotNull(eci, "eci");
+        this.eci = JsonNullable.of(eci);
+        return this;
+    }
+
+    /**
+     * The ecommerce indicator for the 3DS transaction. May be null or omitted when `directory_response` is
+     * `I`.
+     */
+    public ThreeDSecureDataV2 withEci(JsonNullable<String> eci) {
+        Utils.checkNotNull(eci, "eci");
+        this.eci = eci;
+        return this;
+    }
+
+    /**
      * The transaction status after a the 3DS challenge. This will be null in case of a frictionless 3DS
      * flow.
      */
@@ -238,9 +260,18 @@ public class ThreeDSecureDataV2 {
     }
 
     /**
-     * The transaction identifier.
+     * The transaction identifier. May be null or omitted when `directory_response` is `I`.
      */
     public ThreeDSecureDataV2 withDirectoryTransactionId(String directoryTransactionId) {
+        Utils.checkNotNull(directoryTransactionId, "directoryTransactionId");
+        this.directoryTransactionId = JsonNullable.of(directoryTransactionId);
+        return this;
+    }
+
+    /**
+     * The transaction identifier. May be null or omitted when `directory_response` is `I`.
+     */
+    public ThreeDSecureDataV2 withDirectoryTransactionId(JsonNullable<String> directoryTransactionId) {
         Utils.checkNotNull(directoryTransactionId, "directoryTransactionId");
         this.directoryTransactionId = directoryTransactionId;
         return this;
@@ -256,11 +287,11 @@ public class ThreeDSecureDataV2 {
         }
         ThreeDSecureDataV2 other = (ThreeDSecureDataV2) o;
         return 
-            Utils.enhancedDeepEquals(this.cavv, other.cavv) &&
-            Utils.enhancedDeepEquals(this.eci, other.eci) &&
             Utils.enhancedDeepEquals(this.version, other.version) &&
             Utils.enhancedDeepEquals(this.directoryResponse, other.directoryResponse) &&
             Utils.enhancedDeepEquals(this.scheme, other.scheme) &&
+            Utils.enhancedDeepEquals(this.cavv, other.cavv) &&
+            Utils.enhancedDeepEquals(this.eci, other.eci) &&
             Utils.enhancedDeepEquals(this.authenticationResponse, other.authenticationResponse) &&
             Utils.enhancedDeepEquals(this.directoryTransactionId, other.directoryTransactionId);
     }
@@ -268,19 +299,19 @@ public class ThreeDSecureDataV2 {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            cavv, eci, version,
-            directoryResponse, scheme, authenticationResponse,
+            version, directoryResponse, scheme,
+            cavv, eci, authenticationResponse,
             directoryTransactionId);
     }
     
     @Override
     public String toString() {
         return Utils.toString(ThreeDSecureDataV2.class,
-                "cavv", cavv,
-                "eci", eci,
                 "version", version,
                 "directoryResponse", directoryResponse,
                 "scheme", scheme,
+                "cavv", cavv,
+                "eci", eci,
                 "authenticationResponse", authenticationResponse,
                 "directoryTransactionId", directoryTransactionId);
     }
@@ -288,42 +319,22 @@ public class ThreeDSecureDataV2 {
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private String cavv;
-
-        private String eci;
-
         private String version;
 
         private String directoryResponse;
 
         private JsonNullable<? extends CardScheme> scheme = JsonNullable.undefined();
 
+        private JsonNullable<String> cavv = JsonNullable.undefined();
+
+        private JsonNullable<String> eci = JsonNullable.undefined();
+
         private JsonNullable<String> authenticationResponse = JsonNullable.undefined();
 
-        private String directoryTransactionId;
+        private JsonNullable<String> directoryTransactionId = JsonNullable.undefined();
 
         private Builder() {
           // force use of static builder() method
-        }
-
-
-        /**
-         * The cardholder authentication value or AAV.
-         */
-        public Builder cavv(String cavv) {
-            Utils.checkNotNull(cavv, "cavv");
-            this.cavv = cavv;
-            return this;
-        }
-
-
-        /**
-         * The ecommerce indicator for the 3DS transaction.
-         */
-        public Builder eci(String eci) {
-            Utils.checkNotNull(eci, "eci");
-            this.eci = eci;
-            return this;
         }
 
 
@@ -368,6 +379,46 @@ public class ThreeDSecureDataV2 {
 
 
         /**
+         * The cardholder authentication value or AAV. May be null or omitted when `directory_response` is `I`.
+         */
+        public Builder cavv(String cavv) {
+            Utils.checkNotNull(cavv, "cavv");
+            this.cavv = JsonNullable.of(cavv);
+            return this;
+        }
+
+        /**
+         * The cardholder authentication value or AAV. May be null or omitted when `directory_response` is `I`.
+         */
+        public Builder cavv(JsonNullable<String> cavv) {
+            Utils.checkNotNull(cavv, "cavv");
+            this.cavv = cavv;
+            return this;
+        }
+
+
+        /**
+         * The ecommerce indicator for the 3DS transaction. May be null or omitted when `directory_response` is
+         * `I`.
+         */
+        public Builder eci(String eci) {
+            Utils.checkNotNull(eci, "eci");
+            this.eci = JsonNullable.of(eci);
+            return this;
+        }
+
+        /**
+         * The ecommerce indicator for the 3DS transaction. May be null or omitted when `directory_response` is
+         * `I`.
+         */
+        public Builder eci(JsonNullable<String> eci) {
+            Utils.checkNotNull(eci, "eci");
+            this.eci = eci;
+            return this;
+        }
+
+
+        /**
          * The transaction status after a the 3DS challenge. This will be null in case of a frictionless 3DS
          * flow.
          */
@@ -389,9 +440,18 @@ public class ThreeDSecureDataV2 {
 
 
         /**
-         * The transaction identifier.
+         * The transaction identifier. May be null or omitted when `directory_response` is `I`.
          */
         public Builder directoryTransactionId(String directoryTransactionId) {
+            Utils.checkNotNull(directoryTransactionId, "directoryTransactionId");
+            this.directoryTransactionId = JsonNullable.of(directoryTransactionId);
+            return this;
+        }
+
+        /**
+         * The transaction identifier. May be null or omitted when `directory_response` is `I`.
+         */
+        public Builder directoryTransactionId(JsonNullable<String> directoryTransactionId) {
             Utils.checkNotNull(directoryTransactionId, "directoryTransactionId");
             this.directoryTransactionId = directoryTransactionId;
             return this;
@@ -400,8 +460,8 @@ public class ThreeDSecureDataV2 {
         public ThreeDSecureDataV2 build() {
 
             return new ThreeDSecureDataV2(
-                cavv, eci, version,
-                directoryResponse, scheme, authenticationResponse,
+                version, directoryResponse, scheme,
+                cavv, eci, authenticationResponse,
                 directoryTransactionId);
         }
 
