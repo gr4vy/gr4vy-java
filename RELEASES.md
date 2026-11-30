@@ -2569,3 +2569,13 @@ Based on:
 - [java v2.19.40] .
 ### Releases
 - [Maven Central v2.19.40] https://central.sonatype.com/artifact/com.gr4vy/sdk/2.19.40 - .
+
+## 2026-11-30 13:53:15
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.1 (2.969.4) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v2.19.41] .
+### Releases
+- [Maven Central v2.19.41] https://central.sonatype.com/artifact/com.gr4vy/sdk/2.19.41 - .

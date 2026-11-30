@@ -17,18 +17,6 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 public class ThreeDSecureDataV1 {
     /**
-     * The cardholder authentication value or AAV.
-     */
-    @JsonProperty("cavv")
-    private String cavv;
-
-    /**
-     * The ecommerce indicator for the 3DS transaction.
-     */
-    @JsonProperty("eci")
-    private String eci;
-
-    /**
      * The version of 3-D Secure that was used.
      */
     @JsonProperty("version")
@@ -47,6 +35,18 @@ public class ThreeDSecureDataV1 {
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("scheme")
     private JsonNullable<? extends CardScheme> scheme;
+
+    /**
+     * The cardholder authentication value or AAV.
+     */
+    @JsonProperty("cavv")
+    private String cavv;
+
+    /**
+     * The ecommerce indicator for the 3DS transaction.
+     */
+    @JsonProperty("eci")
+    private String eci;
 
     /**
      * The response for the 3DS authentication call.
@@ -68,59 +68,43 @@ public class ThreeDSecureDataV1 {
 
     @JsonCreator
     public ThreeDSecureDataV1(
-            @JsonProperty("cavv") String cavv,
-            @JsonProperty("eci") String eci,
             @JsonProperty("version") String version,
             @JsonProperty("directory_response") String directoryResponse,
             @JsonProperty("scheme") JsonNullable<? extends CardScheme> scheme,
+            @JsonProperty("cavv") String cavv,
+            @JsonProperty("eci") String eci,
             @JsonProperty("authentication_response") String authenticationResponse,
             @JsonProperty("cavv_algorithm") String cavvAlgorithm,
             @JsonProperty("xid") String xid) {
-        Utils.checkNotNull(cavv, "cavv");
-        Utils.checkNotNull(eci, "eci");
         Utils.checkNotNull(version, "version");
         Utils.checkNotNull(directoryResponse, "directoryResponse");
         Utils.checkNotNull(scheme, "scheme");
+        Utils.checkNotNull(cavv, "cavv");
+        Utils.checkNotNull(eci, "eci");
         Utils.checkNotNull(authenticationResponse, "authenticationResponse");
         Utils.checkNotNull(cavvAlgorithm, "cavvAlgorithm");
         Utils.checkNotNull(xid, "xid");
-        this.cavv = cavv;
-        this.eci = eci;
         this.version = version;
         this.directoryResponse = directoryResponse;
         this.scheme = scheme;
+        this.cavv = cavv;
+        this.eci = eci;
         this.authenticationResponse = authenticationResponse;
         this.cavvAlgorithm = cavvAlgorithm;
         this.xid = xid;
     }
     
     public ThreeDSecureDataV1(
-            String cavv,
-            String eci,
             String version,
             String directoryResponse,
+            String cavv,
+            String eci,
             String authenticationResponse,
             String cavvAlgorithm,
             String xid) {
-        this(cavv, eci, version,
-            directoryResponse, JsonNullable.undefined(), authenticationResponse,
+        this(version, directoryResponse, JsonNullable.undefined(),
+            cavv, eci, authenticationResponse,
             cavvAlgorithm, xid);
-    }
-
-    /**
-     * The cardholder authentication value or AAV.
-     */
-    @JsonIgnore
-    public String cavv() {
-        return cavv;
-    }
-
-    /**
-     * The ecommerce indicator for the 3DS transaction.
-     */
-    @JsonIgnore
-    public String eci() {
-        return eci;
     }
 
     /**
@@ -147,6 +131,22 @@ public class ThreeDSecureDataV1 {
     @JsonIgnore
     public JsonNullable<CardScheme> scheme() {
         return (JsonNullable<CardScheme>) scheme;
+    }
+
+    /**
+     * The cardholder authentication value or AAV.
+     */
+    @JsonIgnore
+    public String cavv() {
+        return cavv;
+    }
+
+    /**
+     * The ecommerce indicator for the 3DS transaction.
+     */
+    @JsonIgnore
+    public String eci() {
+        return eci;
     }
 
     /**
@@ -177,24 +177,6 @@ public class ThreeDSecureDataV1 {
         return new Builder();
     }
 
-
-    /**
-     * The cardholder authentication value or AAV.
-     */
-    public ThreeDSecureDataV1 withCavv(String cavv) {
-        Utils.checkNotNull(cavv, "cavv");
-        this.cavv = cavv;
-        return this;
-    }
-
-    /**
-     * The ecommerce indicator for the 3DS transaction.
-     */
-    public ThreeDSecureDataV1 withEci(String eci) {
-        Utils.checkNotNull(eci, "eci");
-        this.eci = eci;
-        return this;
-    }
 
     /**
      * The version of 3-D Secure that was used.
@@ -230,6 +212,24 @@ public class ThreeDSecureDataV1 {
     public ThreeDSecureDataV1 withScheme(JsonNullable<? extends CardScheme> scheme) {
         Utils.checkNotNull(scheme, "scheme");
         this.scheme = scheme;
+        return this;
+    }
+
+    /**
+     * The cardholder authentication value or AAV.
+     */
+    public ThreeDSecureDataV1 withCavv(String cavv) {
+        Utils.checkNotNull(cavv, "cavv");
+        this.cavv = cavv;
+        return this;
+    }
+
+    /**
+     * The ecommerce indicator for the 3DS transaction.
+     */
+    public ThreeDSecureDataV1 withEci(String eci) {
+        Utils.checkNotNull(eci, "eci");
+        this.eci = eci;
         return this;
     }
 
@@ -270,11 +270,11 @@ public class ThreeDSecureDataV1 {
         }
         ThreeDSecureDataV1 other = (ThreeDSecureDataV1) o;
         return 
-            Utils.enhancedDeepEquals(this.cavv, other.cavv) &&
-            Utils.enhancedDeepEquals(this.eci, other.eci) &&
             Utils.enhancedDeepEquals(this.version, other.version) &&
             Utils.enhancedDeepEquals(this.directoryResponse, other.directoryResponse) &&
             Utils.enhancedDeepEquals(this.scheme, other.scheme) &&
+            Utils.enhancedDeepEquals(this.cavv, other.cavv) &&
+            Utils.enhancedDeepEquals(this.eci, other.eci) &&
             Utils.enhancedDeepEquals(this.authenticationResponse, other.authenticationResponse) &&
             Utils.enhancedDeepEquals(this.cavvAlgorithm, other.cavvAlgorithm) &&
             Utils.enhancedDeepEquals(this.xid, other.xid);
@@ -283,19 +283,19 @@ public class ThreeDSecureDataV1 {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            cavv, eci, version,
-            directoryResponse, scheme, authenticationResponse,
+            version, directoryResponse, scheme,
+            cavv, eci, authenticationResponse,
             cavvAlgorithm, xid);
     }
     
     @Override
     public String toString() {
         return Utils.toString(ThreeDSecureDataV1.class,
-                "cavv", cavv,
-                "eci", eci,
                 "version", version,
                 "directoryResponse", directoryResponse,
                 "scheme", scheme,
+                "cavv", cavv,
+                "eci", eci,
                 "authenticationResponse", authenticationResponse,
                 "cavvAlgorithm", cavvAlgorithm,
                 "xid", xid);
@@ -304,15 +304,15 @@ public class ThreeDSecureDataV1 {
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private String cavv;
-
-        private String eci;
-
         private String version;
 
         private String directoryResponse;
 
         private JsonNullable<? extends CardScheme> scheme = JsonNullable.undefined();
+
+        private String cavv;
+
+        private String eci;
 
         private String authenticationResponse;
 
@@ -322,26 +322,6 @@ public class ThreeDSecureDataV1 {
 
         private Builder() {
           // force use of static builder() method
-        }
-
-
-        /**
-         * The cardholder authentication value or AAV.
-         */
-        public Builder cavv(String cavv) {
-            Utils.checkNotNull(cavv, "cavv");
-            this.cavv = cavv;
-            return this;
-        }
-
-
-        /**
-         * The ecommerce indicator for the 3DS transaction.
-         */
-        public Builder eci(String eci) {
-            Utils.checkNotNull(eci, "eci");
-            this.eci = eci;
-            return this;
         }
 
 
@@ -386,6 +366,26 @@ public class ThreeDSecureDataV1 {
 
 
         /**
+         * The cardholder authentication value or AAV.
+         */
+        public Builder cavv(String cavv) {
+            Utils.checkNotNull(cavv, "cavv");
+            this.cavv = cavv;
+            return this;
+        }
+
+
+        /**
+         * The ecommerce indicator for the 3DS transaction.
+         */
+        public Builder eci(String eci) {
+            Utils.checkNotNull(eci, "eci");
+            this.eci = eci;
+            return this;
+        }
+
+
+        /**
          * The response for the 3DS authentication call.
          */
         public Builder authenticationResponse(String authenticationResponse) {
@@ -417,8 +417,8 @@ public class ThreeDSecureDataV1 {
         public ThreeDSecureDataV1 build() {
 
             return new ThreeDSecureDataV1(
-                cavv, eci, version,
-                directoryResponse, scheme, authenticationResponse,
+                version, directoryResponse, scheme,
+                cavv, eci, authenticationResponse,
                 cavvAlgorithm, xid);
         }
 
