@@ -21,7 +21,7 @@ import java.util.Optional;
 /**
  * DlocalPIXSubscriptionAmountOptionsType
  * 
- * <p>Indicates the amount type unit for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
+ * <p>Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
  */
 public class DlocalPIXSubscriptionAmountOptionsType {
 

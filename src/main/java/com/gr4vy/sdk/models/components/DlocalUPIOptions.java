@@ -17,17 +17,18 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 public class DlocalUPIOptions {
     /**
-     * Passes `wallet` data to the dLocal API for those connectors that need it.
+     * Passes `subscription` data to the dLocal API when enrolling a UPI recurring mandate. Required to
+     * tokenize a recurring payment.
      */
     @JsonInclude(Include.NON_ABSENT)
-    @JsonProperty("wallet")
-    private JsonNullable<? extends DlocalUPIWalletOptions> wallet;
+    @JsonProperty("subscription")
+    private JsonNullable<? extends DlocalUPISubscriptionOptions> subscription;
 
     @JsonCreator
     public DlocalUPIOptions(
-            @JsonProperty("wallet") JsonNullable<? extends DlocalUPIWalletOptions> wallet) {
-        Utils.checkNotNull(wallet, "wallet");
-        this.wallet = wallet;
+            @JsonProperty("subscription") JsonNullable<? extends DlocalUPISubscriptionOptions> subscription) {
+        Utils.checkNotNull(subscription, "subscription");
+        this.subscription = subscription;
     }
     
     public DlocalUPIOptions() {
@@ -35,12 +36,13 @@ public class DlocalUPIOptions {
     }
 
     /**
-     * Passes `wallet` data to the dLocal API for those connectors that need it.
+     * Passes `subscription` data to the dLocal API when enrolling a UPI recurring mandate. Required to
+     * tokenize a recurring payment.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<DlocalUPIWalletOptions> wallet() {
-        return (JsonNullable<DlocalUPIWalletOptions>) wallet;
+    public JsonNullable<DlocalUPISubscriptionOptions> subscription() {
+        return (JsonNullable<DlocalUPISubscriptionOptions>) subscription;
     }
 
     public static Builder builder() {
@@ -49,20 +51,22 @@ public class DlocalUPIOptions {
 
 
     /**
-     * Passes `wallet` data to the dLocal API for those connectors that need it.
+     * Passes `subscription` data to the dLocal API when enrolling a UPI recurring mandate. Required to
+     * tokenize a recurring payment.
      */
-    public DlocalUPIOptions withWallet(DlocalUPIWalletOptions wallet) {
-        Utils.checkNotNull(wallet, "wallet");
-        this.wallet = JsonNullable.of(wallet);
+    public DlocalUPIOptions withSubscription(DlocalUPISubscriptionOptions subscription) {
+        Utils.checkNotNull(subscription, "subscription");
+        this.subscription = JsonNullable.of(subscription);
         return this;
     }
 
     /**
-     * Passes `wallet` data to the dLocal API for those connectors that need it.
+     * Passes `subscription` data to the dLocal API when enrolling a UPI recurring mandate. Required to
+     * tokenize a recurring payment.
      */
-    public DlocalUPIOptions withWallet(JsonNullable<? extends DlocalUPIWalletOptions> wallet) {
-        Utils.checkNotNull(wallet, "wallet");
-        this.wallet = wallet;
+    public DlocalUPIOptions withSubscription(JsonNullable<? extends DlocalUPISubscriptionOptions> subscription) {
+        Utils.checkNotNull(subscription, "subscription");
+        this.subscription = subscription;
         return this;
     }
 
@@ -76,25 +80,25 @@ public class DlocalUPIOptions {
         }
         DlocalUPIOptions other = (DlocalUPIOptions) o;
         return 
-            Utils.enhancedDeepEquals(this.wallet, other.wallet);
+            Utils.enhancedDeepEquals(this.subscription, other.subscription);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            wallet);
+            subscription);
     }
     
     @Override
     public String toString() {
         return Utils.toString(DlocalUPIOptions.class,
-                "wallet", wallet);
+                "subscription", subscription);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private JsonNullable<? extends DlocalUPIWalletOptions> wallet = JsonNullable.undefined();
+        private JsonNullable<? extends DlocalUPISubscriptionOptions> subscription = JsonNullable.undefined();
 
         private Builder() {
           // force use of static builder() method
@@ -102,27 +106,29 @@ public class DlocalUPIOptions {
 
 
         /**
-         * Passes `wallet` data to the dLocal API for those connectors that need it.
+         * Passes `subscription` data to the dLocal API when enrolling a UPI recurring mandate. Required to
+         * tokenize a recurring payment.
          */
-        public Builder wallet(DlocalUPIWalletOptions wallet) {
-            Utils.checkNotNull(wallet, "wallet");
-            this.wallet = JsonNullable.of(wallet);
+        public Builder subscription(DlocalUPISubscriptionOptions subscription) {
+            Utils.checkNotNull(subscription, "subscription");
+            this.subscription = JsonNullable.of(subscription);
             return this;
         }
 
         /**
-         * Passes `wallet` data to the dLocal API for those connectors that need it.
+         * Passes `subscription` data to the dLocal API when enrolling a UPI recurring mandate. Required to
+         * tokenize a recurring payment.
          */
-        public Builder wallet(JsonNullable<? extends DlocalUPIWalletOptions> wallet) {
-            Utils.checkNotNull(wallet, "wallet");
-            this.wallet = wallet;
+        public Builder subscription(JsonNullable<? extends DlocalUPISubscriptionOptions> subscription) {
+            Utils.checkNotNull(subscription, "subscription");
+            this.subscription = subscription;
             return this;
         }
 
         public DlocalUPIOptions build() {
 
             return new DlocalUPIOptions(
-                wallet);
+                subscription);
         }
 
     }

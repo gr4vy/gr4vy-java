@@ -9,8 +9,8 @@ sources:
             - 1.0.0
     openapi:
         sourceNamespace: openapi
-        sourceRevisionDigest: sha256:de4ec501fc081da84f7fe2a43b19cce2d266af85c793b173a7da9f2e051e8353
-        sourceBlobDigest: sha256:478e77d3c1896aa91651e0f4f27d5cb922fdac1bcf7ffc39271c17154ce92020
+        sourceRevisionDigest: sha256:091c0a9f86fa2e9c0c1d943b18460dd123dbf8a5b9e648f45ea3233e9726fc6a
+        sourceBlobDigest: sha256:d75e22424cc8750c3d4a7311dc70ae29032a6874b5c081e1936502b639e3ec00
         tags:
             - latest
             - 1.0.0
@@ -25,10 +25,10 @@ targets:
     java:
         source: openapi
         sourceNamespace: openapi
-        sourceRevisionDigest: sha256:de4ec501fc081da84f7fe2a43b19cce2d266af85c793b173a7da9f2e051e8353
-        sourceBlobDigest: sha256:478e77d3c1896aa91651e0f4f27d5cb922fdac1bcf7ffc39271c17154ce92020
+        sourceRevisionDigest: sha256:091c0a9f86fa2e9c0c1d943b18460dd123dbf8a5b9e648f45ea3233e9726fc6a
+        sourceBlobDigest: sha256:d75e22424cc8750c3d4a7311dc70ae29032a6874b5c081e1936502b639e3ec00
         codeSamplesNamespace: openapi-java-code-samples
-        codeSamplesRevisionDigest: sha256:027f69bfe0a9eacb0df326fcb51719831a4d2baeb486ee913b73ec79bf7b0fa5
+        codeSamplesRevisionDigest: sha256:18c1cf465d3da8a442fc11d60db942102915ee173556691e4419bdabe6e4bc73
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

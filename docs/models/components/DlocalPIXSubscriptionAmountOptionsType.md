@@ -1,6 +1,6 @@
 # DlocalPIXSubscriptionAmountOptionsType
 
-Indicates the amount type unit for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
+Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
 
 ## Example Usage
 
