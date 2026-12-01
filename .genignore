@@ -1,2 +1,4 @@
 src/main/java/com/gr4vy/sdk/Auth.java
 src/test/java/com/gr4vy/sdk/AuthTest.java
+gradle/wrapper/gradle-wrapper.jar
+gradle/wrapper/gradle-wrapper.properties

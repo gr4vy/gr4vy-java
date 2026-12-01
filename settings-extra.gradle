@@ -5,5 +5,6 @@
 gradle.rootProject {
     buildscript.configurations.classpath.resolutionStrategy.eachDependency { d ->
         if (d.requested.group == 'org.bouncycastle') { d.useVersion '1.86' }
+        if (d.requested.group == 'org.pgpainless' && d.requested.name.startsWith('pgpainless-')) { d.useVersion '1.7.8' }
     }
 }
