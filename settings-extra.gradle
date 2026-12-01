@@ -1,9 +1,12 @@
 // The Maven Central upload plugin Speakeasy generates (sonatype-central-upload
-// 1.0.3, unmaintained) pulls in BouncyCastle 1.77, which has open advisories. It
-// runs in the publish job, next to the signing key, so move it to the version the
-// SDK itself ships. settings.gradle applies this file; Speakeasy never writes it.
+// 1.0.3, unmaintained) pulls in BouncyCastle 1.77 and pgpainless 1.6.5, which
+// have open advisories. It runs in the publish job, next to the signing key, so
+// move them to patched versions. pgpainless-core and pgpainless-sop must move
+// together, or signing fails. settings.gradle applies this file; Speakeasy never
+// writes it.
 gradle.rootProject {
     buildscript.configurations.classpath.resolutionStrategy.eachDependency { d ->
         if (d.requested.group == 'org.bouncycastle') { d.useVersion '1.86' }
+        if (d.requested.group == 'org.pgpainless' && d.requested.name.startsWith('pgpainless-')) { d.useVersion '1.7.8' }
     }
 }
