@@ -51,6 +51,7 @@ public enum JWTScope {
     PAYMENT_METHOD_DEFINITIONS_WRITE("payment-method-definitions.write"),
     PAYMENT_METHODS_READ("payment-methods.read"),
     PAYMENT_METHODS_WRITE("payment-methods.write"),
+    PAYMENT_METHODS_DETOKENIZATION_READ("payment-methods.detokenization.read"),
     PAYMENT_OPTIONS_READ("payment-options.read"),
     PAYMENT_OPTIONS_WRITE("payment-options.write"),
     PAYMENT_SERVICE_DEFINITIONS_READ("payment-service-definitions.read"),
