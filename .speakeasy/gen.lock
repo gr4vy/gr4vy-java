@@ -5,15 +5,15 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 2.19.43
-  configChecksum: b1c26e91609cf8484c6967549ef25e35
+  releaseVersion: 2.19.44
+  configChecksum: b512b5814c64f6dea0300947cb6ae626
   repoURL: https://github.com/gr4vy/gr4vy-java.git
   installationURL: https://github.com/gr4vy/gr4vy-java
   published: true
 persistentEdits:
-  generation_id: 7d70b8d9-64a1-46b6-a7f2-52d50cc57967
-  pristine_commit_hash: 7542a9c6c7d46ce56a7f7fbcd7239409aa822423
-  pristine_tree_hash: 9dbd1f9b4768d3f5cf673ca5bf2b587bd02a16f6
+  generation_id: fd2c45dd-b72c-4f2f-9368-579e8452189f
+  pristine_commit_hash: b1019a7edf0c96ccb9c756fd946df3cb30409238
+  pristine_tree_hash: 709d58ca40368749382e4774889201cec6da1253
 features:
   java:
     additionalDependencies: 0.1.0
@@ -2967,16 +2967,8 @@ trackedFiles:
     pristine_git_object: 15c4e4642f204ccb312d8814155b69e153b4e19b
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:aa1e49b0225dc675e58f418b9ee0c32b16242854
-    pristine_git_object: edcf086c65780eadeea09a894ace87cc5d4eac02
-  gradle/wrapper/gradle-wrapper.jar:
-    id: ec27dae6e852
-    last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
-    pristine_git_object: 1b33c55baabb587c669f562ae36f953de2481846
-  gradle/wrapper/gradle-wrapper.properties:
-    id: fbe448ebfc3e
-    last_write_checksum: sha1:cd2b4a92ef78f65abc751f0619d159ab3f8f973e
-    pristine_git_object: ff23a68d70f3cdb1e68a3761ef342d929fd90aee
+    last_write_checksum: sha1:5e29ac158edb8efa0cc773b02f3f9a07ec5c8cf3
+    pristine_git_object: 1222f67490fc75ea43d8c0879e452a4e22aaaddb
   gradlew:
     id: 5bbfa66edb4d
     last_write_checksum: sha1:680217d55865c44c2dbc51b106a01ca14152a615
@@ -3311,8 +3303,8 @@ trackedFiles:
     pristine_git_object: cc9f094dc5cdcd37bddf6c5a0bac29d3fd13b7d7
   src/main/java/com/gr4vy/sdk/SDKConfiguration.java:
     id: 73a7edeaca45
-    last_write_checksum: sha1:6935de481a8846cd6506ef7369c80764150ee59b
-    pristine_git_object: 6ebadb368b61e6a880f6c35d7176c6f500ba012d
+    last_write_checksum: sha1:db2faa0ff2b80b5ef7f39c95e519d44effe88519
+    pristine_git_object: 78a4cd79b5b18e1c0e1b8df3489d4d90740139b4
   src/main/java/com/gr4vy/sdk/SecuritySource.java:
     id: 1b6add6b9b50
     last_write_checksum: sha1:2f365cc823c6243188e83f4df618c9737fcee8bd
