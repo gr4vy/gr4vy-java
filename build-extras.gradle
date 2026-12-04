@@ -23,6 +23,7 @@ test {
 def sdkVersion = version
 javadoc {
     actions = []
+    inputs.property("sdkVersion", sdkVersion)
     doLast {
         def site = "https://github.com/gr4vy/gr4vy-java/tree/v${sdkVersion}"
         destinationDir.deleteDir()
