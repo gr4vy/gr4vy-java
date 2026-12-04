@@ -12,3 +12,21 @@ test {
         showCauses true
     }
 }
+
+// Maven Central limits how much a namespace can release each month, and every
+// regeneration releases. These keep each release smaller without changing the
+// API. Speakeasy never overwrites this file; it overwrites build.gradle.
+
+// The javadoc jar is half of every release. Drop the class tree, the A-Z index
+// and search, the help page and the deprecated list; keep every class page.
+javadoc {
+    options.noTree = true
+    options.noIndex = true
+    options.noHelp = true
+    options.noDeprecatedList = true
+}
+
+// Keep file names and line numbers for stack traces; drop local variable tables.
+tasks.withType(JavaCompile).configureEach {
+    options.debugOptions.debugLevel = "source,lines"
+}
