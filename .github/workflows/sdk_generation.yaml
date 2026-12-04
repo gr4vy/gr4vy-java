@@ -14,7 +14,7 @@ permissions:
         description: optionally set a specific SDK version
         type: string
   schedule:
-    - cron: 0 0 * * *
+    - cron: 0 0 * * 1
 concurrency:
   group: generate
   cancel-in-progress: false
