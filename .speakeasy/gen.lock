@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 5bbaa3a9-baa0-471b-ba6a-13fd88e8c119
 management:
-  docChecksum: 8e43bc1eb4e514ba31173e3461481b7d
+  docChecksum: b29e3e7a493773c04e18a43917ad0e21
   docVersion: 1.0.0
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
-  releaseVersion: 2.19.44
-  configChecksum: b512b5814c64f6dea0300947cb6ae626
+  speakeasyVersion: 1.814.1
+  generationVersion: 2.970.0
+  releaseVersion: 2.19.45
+  configChecksum: dc5924d70214407be1f0666c3af4c1ff
   repoURL: https://github.com/gr4vy/gr4vy-java.git
   installationURL: https://github.com/gr4vy/gr4vy-java
   published: true
 persistentEdits:
-  generation_id: fd2c45dd-b72c-4f2f-9368-579e8452189f
-  pristine_commit_hash: b1019a7edf0c96ccb9c756fd946df3cb30409238
-  pristine_tree_hash: 709d58ca40368749382e4774889201cec6da1253
+  generation_id: ca4cc59b-5c5f-43e3-8740-49edb855766a
+  pristine_commit_hash: 0bebab970ac193aea5810ce3671c6b7271d4fb48
+  pristine_tree_hash: 23541c7317da9a7fed3e391fd2472f53699b9236
 features:
   java:
     additionalDependencies: 0.1.0
@@ -845,6 +845,22 @@ trackedFiles:
     id: 4032cbd39f2b
     last_write_checksum: sha1:c9dd6f13dd73888e2a945f710c730f31e2b8e4c7
     pristine_git_object: fb65d60e8eef14a9c12ceeb98da13acf09c7e51b
+  docs/models/components/NetworkTokenEnrollment.md:
+    id: bf5934770de9
+    last_write_checksum: sha1:d79e08b837efb9a198d72e02b3af1a159fc3c65a
+    pristine_git_object: 82f0cb964ea217851bd666d90a81311bad980ac6
+  docs/models/components/NetworkTokenEnrollmentCreator.md:
+    id: f998dc6fd26f
+    last_write_checksum: sha1:c2ac633325597f8e5020fc3e7fa731c8cbde74dd
+    pristine_git_object: 846d8dbc535be915ea6f1f30398a118ae236ac71
+  docs/models/components/NetworkTokenEnrollmentErrorCode.md:
+    id: 168e7f689fa2
+    last_write_checksum: sha1:5106136260cc77cb78551c5271789ab024735d7d
+    pristine_git_object: fefc152f1da838466b7270d01d3e931d89697513
+  docs/models/components/NetworkTokenEnrollmentStatus.md:
+    id: 1ddc69daf032
+    last_write_checksum: sha1:44df45a37ef411b77384893c9c0bd2e5a503a93e
+    pristine_git_object: 538a3310093d70d92338d4622a0cc81d2694c7b3
   docs/models/components/NetworkTokenPaymentMethodCreate.md:
     id: 1d81383b56af
     last_write_checksum: sha1:68945e7b2c83fa613207be91b8f40a1f4ee31d0b
@@ -2241,6 +2257,14 @@ trackedFiles:
     id: 925d9198a067
     last_write_checksum: sha1:08577c47c685ae52eeb551df90a10d70f4620e65
     pristine_git_object: eaa2005be484e42fd754fc8208348a020a822f2d
+  docs/models/operations/GetNetworkTokenEnrollmentRequest.md:
+    id: 59273eaac83c
+    last_write_checksum: sha1:76d2a30e0f8fd0b50592d3ecf2a2e4cc7191c712
+    pristine_git_object: c133c6410816c3035baebc40466267f5997f9e16
+  docs/models/operations/GetNetworkTokenEnrollmentResponse.md:
+    id: 6f7a65e355e6
+    last_write_checksum: sha1:0003336d21d4f2d61e4a8b0a7e36a3d13b37cebc
+    pristine_git_object: 62bb06d7cde9d438896704bda3ec773ca8eae79e
   docs/models/operations/GetPaymentLinkRequest.md:
     id: 1939b0ee3de4
     last_write_checksum: sha1:416d6b99b36cb841cd4f7b18f89a29f88578a006
@@ -2881,6 +2905,10 @@ trackedFiles:
     id: 468eec4fc203
     last_write_checksum: sha1:7ad7ab6679f5a8272fcc5fb8d76b0a8b5fd15d9d
     pristine_git_object: f75d33646f9792de2de76985eae481443b93f1ad
+  docs/sdks/networktokenenrollments/README.md:
+    id: 69f0edd0c74c
+    last_write_checksum: sha1:13498230320032a0f0257f7c83941a38981ff3ba
+    pristine_git_object: 96db4e0ffa77659bd463784d11ae17d7919dec47
   docs/sdks/networktokens/README.md:
     id: 4c1c913867c5
     last_write_checksum: sha1:4b77d8d210135c1d82e66e9f5abceb0dd4d066dd
@@ -2967,8 +2995,8 @@ trackedFiles:
     pristine_git_object: 15c4e4642f204ccb312d8814155b69e153b4e19b
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:5e29ac158edb8efa0cc773b02f3f9a07ec5c8cf3
-    pristine_git_object: 1222f67490fc75ea43d8c0879e452a4e22aaaddb
+    last_write_checksum: sha1:1fe60d781812293326a34bfcd94b40f1e8e36b97
+    pristine_git_object: 273f6ddf9bfea1d928878309f1179691dfc94630
   gradlew:
     id: 5bbfa66edb4d
     last_write_checksum: sha1:680217d55865c44c2dbc51b106a01ca14152a615
@@ -3095,8 +3123,12 @@ trackedFiles:
     pristine_git_object: aa831f7624151e02c033765510d91592868bb953
   src/main/java/com/gr4vy/sdk/AsyncMerchantAccounts.java:
     id: e4c90f6324d3
-    last_write_checksum: sha1:0e1ab0d6e4871df49cfc2bd0830947450155b2a4
-    pristine_git_object: 8a5d5d6a40799aed88d5593100c64ff43dcf352f
+    last_write_checksum: sha1:01f8e96f0bb803a695c479837eefd8cd8f883834
+    pristine_git_object: 8c088ee9a75d5a261bbe480f0d8810f0434d0473
+  src/main/java/com/gr4vy/sdk/AsyncNetworkTokenEnrollments.java:
+    id: 5567141f533b
+    last_write_checksum: sha1:ed8906edaa343d020350847a07ec5b6c94d67d48
+    pristine_git_object: af162174a86b310b633ecbc625226dea3ed93c1b
   src/main/java/com/gr4vy/sdk/AsyncNetworkTokens.java:
     id: 1732e241a52f
     last_write_checksum: sha1:22f2bb7fd575b0765f249cc2d0b3eab7a46e5bd1
@@ -3247,8 +3279,12 @@ trackedFiles:
     pristine_git_object: ac0783714ef0e3fb52d857264e30353e69eff960
   src/main/java/com/gr4vy/sdk/MerchantAccounts.java:
     id: 8dcc23ce72b7
-    last_write_checksum: sha1:964841509d1bbaa6ce0e9bd75f0fe3dc2c96d344
-    pristine_git_object: 0c14ef462424dab8cf5c89297ae2f5a8993660ec
+    last_write_checksum: sha1:9105653584846ff4f921714bd9b2a0ec6adf96bb
+    pristine_git_object: fb895e896aab74cc4716d498dabee4237b74fa33
+  src/main/java/com/gr4vy/sdk/NetworkTokenEnrollments.java:
+    id: 9de1a851709b
+    last_write_checksum: sha1:e687560218ad6d022d3c49abc03a1528521e5344
+    pristine_git_object: a71c5120a3853c670c180a8a21cca8a95d1df83a
   src/main/java/com/gr4vy/sdk/NetworkTokens.java:
     id: 560324742dd0
     last_write_checksum: sha1:08a410d681d33729ff8b5e8aa937f15d8eaa98a6
@@ -3303,8 +3339,8 @@ trackedFiles:
     pristine_git_object: cc9f094dc5cdcd37bddf6c5a0bac29d3fd13b7d7
   src/main/java/com/gr4vy/sdk/SDKConfiguration.java:
     id: 73a7edeaca45
-    last_write_checksum: sha1:db2faa0ff2b80b5ef7f39c95e519d44effe88519
-    pristine_git_object: 78a4cd79b5b18e1c0e1b8df3489d4d90740139b4
+    last_write_checksum: sha1:d1c7f08aaef9ff760dfe2abc7a4c62581a724edc
+    pristine_git_object: 2286b65cce943807756d3c09f86d2b0e4f51222f
   src/main/java/com/gr4vy/sdk/SecuritySource.java:
     id: 1b6add6b9b50
     last_write_checksum: sha1:2f365cc823c6243188e83f4df618c9737fcee8bd
@@ -4133,6 +4169,22 @@ trackedFiles:
     id: 6d3135b78db9
     last_write_checksum: sha1:2e62d26e5bfefb7c020ee5fe66d2452345c4a779
     pristine_git_object: 46f81c6bb0a7d0448742c23b9af2c803862ab288
+  src/main/java/com/gr4vy/sdk/models/components/NetworkTokenEnrollment.java:
+    id: c425b49de6b1
+    last_write_checksum: sha1:e6bf538e46f537e78fe6d42bded331c4f54e8ee2
+    pristine_git_object: a22ebd419275c8fb9fa970791e07a4727acdc32e
+  src/main/java/com/gr4vy/sdk/models/components/NetworkTokenEnrollmentCreator.java:
+    id: 1f2b31381182
+    last_write_checksum: sha1:15cee48ff3c56a92a95ded589240267bb4198337
+    pristine_git_object: 166d5ea8f1904debda7a28d3d60d8288f2c963f6
+  src/main/java/com/gr4vy/sdk/models/components/NetworkTokenEnrollmentErrorCode.java:
+    id: 0e66ca3a0e5b
+    last_write_checksum: sha1:8214b81d7d3722d71abee5e9df2fb8112f577f8f
+    pristine_git_object: de81e385912ad85b5b0512325735f9b565a65102
+  src/main/java/com/gr4vy/sdk/models/components/NetworkTokenEnrollmentStatus.java:
+    id: e301b133917e
+    last_write_checksum: sha1:927ba394a58ccd8a4be5b03375ae20d7f64b016e
+    pristine_git_object: 3b7c79467585d878eb9b814a8be492da47294c0b
   src/main/java/com/gr4vy/sdk/models/components/NetworkTokenPaymentMethodCreate.java:
     id: ae62e4b1132e
     last_write_checksum: sha1:505689eeeb1c0a0ba9fc4317ece5ce619243d411
@@ -5059,8 +5111,8 @@ trackedFiles:
     pristine_git_object: 57d76187ad4e9c33985e0f0e9b11ec1e6b190bb0
   src/main/java/com/gr4vy/sdk/models/errors/APIException.java:
     id: 8b1dc14b3da6
-    last_write_checksum: sha1:8534fd4d532e696d41d89a683d86a3d56b04ec96
-    pristine_git_object: d26627b5e15f4f742df61d82740faaf19402f1cd
+    last_write_checksum: sha1:ba34343fa723d5a90ebc13207856f6562c0a2c65
+    pristine_git_object: a299476d2a4e3fec5637773f2bf857196420fa9a
   src/main/java/com/gr4vy/sdk/models/errors/AsyncAPIException.java:
     id: 75eccbc903d7
     last_write_checksum: sha1:25aa916b42711e0b523c04094739399788e2dc95
@@ -5071,56 +5123,56 @@ trackedFiles:
     pristine_git_object: fc00e05c6cfc1117f158a3d3a05c24e8acd07e98
   src/main/java/com/gr4vy/sdk/models/errors/Error400.java:
     id: 4de32549f8e2
-    last_write_checksum: sha1:0f51c5ccd2616010573995375d1be879e794baf4
-    pristine_git_object: f9789fd398743d5cb9664bc05e5a5670061b3069
+    last_write_checksum: sha1:13a603de3b45d8b18785dd947ae1df15f45461e2
+    pristine_git_object: 6dccc5f235ffd8c6b1291d3a38a55cbea0e68efc
   src/main/java/com/gr4vy/sdk/models/errors/Error401.java:
     id: 0ca59b59d047
-    last_write_checksum: sha1:a80c523214a7be41840a7a82e4230f51fecbcc7b
-    pristine_git_object: a2a721d74524d42ccc177c4eb2436814aae06a40
+    last_write_checksum: sha1:d58b0e4cb1f24b29ac07066d358737c739c58bed
+    pristine_git_object: 152ef7554cfe4c4179eea724309dd0cd88b10d66
   src/main/java/com/gr4vy/sdk/models/errors/Error403.java:
     id: 9b011168b2e9
-    last_write_checksum: sha1:f60c6ed9a68ed539e0b68f087d5ff063912cea1b
-    pristine_git_object: b415794a4642ac9d0e40dd2dd5ed49a99a2a46e5
+    last_write_checksum: sha1:d2b422e1af4a54e19c7e5e36bd6e0395475dbc91
+    pristine_git_object: dfa9e9fb9fe72a13e4bd59518777b13628d701a4
   src/main/java/com/gr4vy/sdk/models/errors/Error404.java:
     id: 50fcaf12d2bd
-    last_write_checksum: sha1:d33f486a0bf53a1e28603b220ef40657de355bc4
-    pristine_git_object: 8ed1a068ecf21209236370b5f38c56ffa0505b6b
+    last_write_checksum: sha1:9f1a66cc48ceb11fdafa8d8f5a999c0a9f7a3608
+    pristine_git_object: 1a25a83b6ec94fdc1e8b9f7fa7227d5fa8c875bd
   src/main/java/com/gr4vy/sdk/models/errors/Error405.java:
     id: 0f34aaae50e3
-    last_write_checksum: sha1:6103c87bb2737ecb5acb23a49b8b5b85538f5212
-    pristine_git_object: 3f95003fd22d4a59dd733aa04734479850fb0a38
+    last_write_checksum: sha1:edef0271fe75be96bbb0d63af66139009319b4eb
+    pristine_git_object: e0c9f1f7a4eb17695e799262fa97415d1563dea1
   src/main/java/com/gr4vy/sdk/models/errors/Error409.java:
     id: dfd75687df0b
-    last_write_checksum: sha1:e640849935a7820048cdf6320d6daeb15c35ae9d
-    pristine_git_object: caa5f685fafb958de322bbd0f4dcf6189d4a7b7d
+    last_write_checksum: sha1:91f5a7cc82072eea0a042d20f0c14986a0308b00
+    pristine_git_object: c30018cd4e72e835bdfb4ca6812c3d1cb00d54e5
   src/main/java/com/gr4vy/sdk/models/errors/Error425.java:
     id: deb5a24faefe
-    last_write_checksum: sha1:efdb87d1a4121c1e8212a45649304006c9e41b9a
-    pristine_git_object: 13ad2f673074bcc5426925726714897803de80e1
+    last_write_checksum: sha1:840a15600bec758b19c377cd4382031fafd1ffcd
+    pristine_git_object: d781f72291670873d6357a68952043dcd4b71798
   src/main/java/com/gr4vy/sdk/models/errors/Error429.java:
     id: 5f6f232c66e1
-    last_write_checksum: sha1:765b9f44a7fef810570d6dc66e9ba7c4bbcb924f
-    pristine_git_object: 3690dba4b19af418cb1da988c28b2992da1b649a
+    last_write_checksum: sha1:89a22ffaf1c15f8d7d24c76e8558cd6776f18987
+    pristine_git_object: eea4e0b4f2bd2ed887ad3f0196f585410260c9b2
   src/main/java/com/gr4vy/sdk/models/errors/Error500.java:
     id: fe30a86046d0
-    last_write_checksum: sha1:7b5985a72710ea11e8c31b81f4f74cade6aa2e64
-    pristine_git_object: 6a08c28659a0bc3038ebdbd15dd2ed239f31ccd9
+    last_write_checksum: sha1:aeb53091311e417c8781f1e0ad4cb18a432cc3b9
+    pristine_git_object: 18075f1a4ae679bd159834932364cd86d43f2947
   src/main/java/com/gr4vy/sdk/models/errors/Error502.java:
     id: dc6ddedbf16d
-    last_write_checksum: sha1:1403bd1871f97ab584babbf230784f99e7bb7851
-    pristine_git_object: 1bb6d55443ae1c7ea394cb09e21bb2393bdc0a09
+    last_write_checksum: sha1:b20db91b15dbb7835bc0b20efff7c96a61f50f8a
+    pristine_git_object: 9e2483a7aad3b78e8c3574ff58486f8ae77897a0
   src/main/java/com/gr4vy/sdk/models/errors/Error504.java:
     id: 22d500f3a16b
-    last_write_checksum: sha1:aa15966a527cf77edaef25682670023d808562aa
-    pristine_git_object: c34e8e8779996555180665373800b1877f9c4797
+    last_write_checksum: sha1:ded0e7554cfd9a102ea0ee7028f6fc8393a137f6
+    pristine_git_object: a630475a6e496c03ce6a7dd4f9326331cb53acd1
   src/main/java/com/gr4vy/sdk/models/errors/Gr4vyError.java:
     id: ee30fcdc8454
     last_write_checksum: sha1:977626dd4424bf39b06acb8180ec1defe27524a6
     pristine_git_object: cb3a81658b296b295ad93bd8011757c1af6039db
   src/main/java/com/gr4vy/sdk/models/errors/HTTPValidationError.java:
     id: abb4e6ec572d
-    last_write_checksum: sha1:bfd8a50c7ff8adf79c857388c2ec0d2240d48530
-    pristine_git_object: 50eaa51d047f4c62e867f4d2e7915350fa7ac54b
+    last_write_checksum: sha1:dc49f66963206b2aa54f4b60444f6a76acde1999
+    pristine_git_object: 16f2173048f58c0b75d7c546283fc2962bc6ef8a
   src/main/java/com/gr4vy/sdk/models/operations/ActivateGiftCardRequest.java:
     id: d5a7fa9ba9a8
     last_write_checksum: sha1:39d3080734974664ebc24cc56724399dd2948384
@@ -5773,6 +5825,18 @@ trackedFiles:
     id: f6797bdc1ff2
     last_write_checksum: sha1:0b688a84de01876cff3762b1d7b2ef2331d7ddc2
     pristine_git_object: 476c35b7120c67d8b04ae3810534e52756e1f93c
+  src/main/java/com/gr4vy/sdk/models/operations/GetNetworkTokenEnrollmentRequest.java:
+    id: f0425ae5a946
+    last_write_checksum: sha1:af7cfc1319cfe63698797f533ea60bb38f024784
+    pristine_git_object: a78ca66fe2d873491ca0063d78d8d63d9535adbe
+  src/main/java/com/gr4vy/sdk/models/operations/GetNetworkTokenEnrollmentRequestBuilder.java:
+    id: 693ee5076d05
+    last_write_checksum: sha1:92cb23b9004a389473536d77c8be02b7a47a746e
+    pristine_git_object: e65f31355b9fa689a98d6a473bd9a4141cf84967
+  src/main/java/com/gr4vy/sdk/models/operations/GetNetworkTokenEnrollmentResponse.java:
+    id: 1fc4e659fe6a
+    last_write_checksum: sha1:8762da3e3fe288bd8e1ba6fb969641f021fe7623
+    pristine_git_object: f359254302b4c486480386f398f08c892b1cd8b4
   src/main/java/com/gr4vy/sdk/models/operations/GetPaymentLinkRequest.java:
     id: df4c07d53e8f
     last_write_checksum: sha1:65117ba57bf4cf1bbe41241f8a8c5a7257aaafb8
@@ -7033,6 +7097,14 @@ trackedFiles:
     id: 33704a61cf86
     last_write_checksum: sha1:7f1d171c10ea24697c7ad3b667429f8e6c2bef3f
     pristine_git_object: 7e412c26c6d266c818c8ecd6e946d9e158ab486e
+  src/main/java/com/gr4vy/sdk/models/operations/async/GetNetworkTokenEnrollmentRequestBuilder.java:
+    id: 0f4359de6a2a
+    last_write_checksum: sha1:08e2f67199908d2092c33cce47c8fb7b12fbf5d7
+    pristine_git_object: d2515ef66a28e2edf650c37a2ffe7311207262ea
+  src/main/java/com/gr4vy/sdk/models/operations/async/GetNetworkTokenEnrollmentResponse.java:
+    id: 3408dc53cef9
+    last_write_checksum: sha1:550161c32689709d24a5961d8a606cbe1e7104ea
+    pristine_git_object: 7b1144bcfb72f2067b0f4321f608d9339f373331
   src/main/java/com/gr4vy/sdk/models/operations/async/GetPaymentLinkRequestBuilder.java:
     id: 80b73923a2cf
     last_write_checksum: sha1:e142ae2cd63bbef0291d23cb1cc0e9a9445992b3
@@ -7781,6 +7853,10 @@ trackedFiles:
     id: ec10bacacb19
     last_write_checksum: sha1:6469441cab2a7b4af0430b4ec604bb0345f8b171
     pristine_git_object: 7826bd12044fba9d9861e33c5e9ca62d203c5883
+  src/main/java/com/gr4vy/sdk/operations/GetNetworkTokenEnrollment.java:
+    id: a424137a4bb7
+    last_write_checksum: sha1:a314a670664f679acaee51bba745bf486abaf226
+    pristine_git_object: 5104f1c20d6fb8a7f4fa221abca9274ae7e69e9d
   src/main/java/com/gr4vy/sdk/operations/GetPaymentLink.java:
     id: fc154885fb1b
     last_write_checksum: sha1:f7160a9800e3db68da675670df832646603dba58
@@ -8307,8 +8383,8 @@ trackedFiles:
     pristine_git_object: 1381df61cea0f4f9c967cfc339dae3505fa15357
   src/main/java/com/gr4vy/sdk/utils/Utils.java:
     id: 3e329f0c996a
-    last_write_checksum: sha1:82cd367fed986d155c1c332e37559ca2d24d9df4
-    pristine_git_object: 885565ece07c6df42d34d4c0e41c4bafa4f9d065
+    last_write_checksum: sha1:e3ef44e26e47a34292880bce620c1109860cb57c
+    pristine_git_object: ec5ba42a99392415ebe518b5b4974e9c8a5aa52a
   src/main/java/com/gr4vy/sdk/utils/pagination/AsyncPaginator.java:
     id: 48a0072a494a
     last_write_checksum: sha1:a2f016ee27c4f925c52401ce751aedf909e773a1
@@ -12689,8 +12765,44 @@ examples:
           application/json: {"type": "error", "code": "bad_gateway", "status": 502, "message": "Request could not be processed"}
         "504":
           application/json: {"type": "error", "code": "gateway_timeout", "status": 504, "message": "Request could not be processed"}
+  get_network_token_enrollment:
+    speakeasy-default-get-network-token-enrollment:
+      parameters:
+        path:
+          merchant_account_id: "merchant-12345"
+          network_token_enrollment_id: "b0a3c3f2-6a8e-4d2e-9a43-1f6f3b1c2d10"
+      responses:
+        "200":
+          application/json: {"type": "network-token-enrollment", "id": "b0a3c3f2-6a8e-4d2e-9a43-1f6f3b1c2d10", "merchant_account_id": "merchant-12345", "scheme": "visa", "status": "processing", "app_id": "89e15184-ec62-4c54-9921-5c4817c17487", "accept_existing_registration": false, "created_at": "2013-07-16T19:23:00.000+00:00", "updated_at": "2013-07-16T19:23:00.000+00:00"}
+        "400":
+          application/json: {"type": "error", "code": "bad_request", "status": 400, "message": "Request failed validation"}
+        "401":
+          application/json: {"type": "error", "code": "unauthorized", "status": 401, "message": "No valid API authentication found"}
+        "403":
+          application/json: {"type": "error", "code": "forbidden", "status": 403, "message": "Request failed validation"}
+        "404":
+          application/json: {"type": "error", "code": "not_found", "status": 404, "message": "The resource could not be found"}
+        "405":
+          application/json: {"type": "error", "code": "method_not_allowed", "status": 405, "message": "Method Not Allowed"}
+        "409":
+          application/json: {"type": "error", "code": "duplicate_record", "status": 409, "message": "Request failed validation"}
+        "422":
+          application/json: {}
+        "425":
+          application/json: {"type": "error", "code": "too_early", "status": 425, "message": "Request failed validation"}
+        "429":
+          application/json: {"type": "error", "code": "too_many_requests", "status": 429, "message": "Request failed validation"}
+        "500":
+          application/json: {"type": "error", "code": "server_error", "status": 500, "message": "Request could not be processed"}
+        "502":
+          application/json: {"type": "error", "code": "bad_gateway", "status": 502, "message": "Request could not be processed"}
+        "504":
+          application/json: {"type": "error", "code": "gateway_timeout", "status": 504, "message": "Request could not be processed"}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: |
+  ## Java SDK Changes:
+  * `gr4vy.merchantAccounts.networkTokenEnrollments.get()`: **Added**
 generatedFiles:
   - .gitattributes
   - USAGE.md
