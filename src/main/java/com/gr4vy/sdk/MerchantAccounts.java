@@ -35,15 +35,21 @@ public class MerchantAccounts {
     private final SDKConfiguration sdkConfiguration;
     private final AsyncMerchantAccounts asyncSDK;
     private final ThreeDsConfiguration threeDsConfiguration;
+    private final NetworkTokenEnrollments networkTokenEnrollments;
 
     MerchantAccounts(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
         this.threeDsConfiguration = new ThreeDsConfiguration(this.sdkConfiguration);
+        this.networkTokenEnrollments = new NetworkTokenEnrollments(this.sdkConfiguration);
         this.asyncSDK = new AsyncMerchantAccounts(this, sdkConfiguration);
     }
 
     public final ThreeDsConfiguration threeDsConfiguration() {
         return threeDsConfiguration;
+    }
+
+    public final NetworkTokenEnrollments networkTokenEnrollments() {
+        return networkTokenEnrollments;
     }
 
     /**

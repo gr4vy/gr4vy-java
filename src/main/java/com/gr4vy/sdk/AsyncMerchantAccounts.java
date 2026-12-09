@@ -35,16 +35,22 @@ public class AsyncMerchantAccounts {
     private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
     private final AsyncThreeDsConfiguration threeDsConfiguration;
+    private final AsyncNetworkTokenEnrollments networkTokenEnrollments;
     private final MerchantAccounts syncSDK;
 
     AsyncMerchantAccounts(MerchantAccounts syncSDK, SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
         this.threeDsConfiguration = new AsyncThreeDsConfiguration(syncSDK.threeDsConfiguration(), this.sdkConfiguration);
+        this.networkTokenEnrollments = new AsyncNetworkTokenEnrollments(syncSDK.networkTokenEnrollments(), this.sdkConfiguration);
         this.syncSDK = syncSDK;
     }
 
     public final AsyncThreeDsConfiguration threeDsConfiguration() {
         return threeDsConfiguration;
+    }
+
+    public final AsyncNetworkTokenEnrollments networkTokenEnrollments() {
+        return networkTokenEnrollments;
     }
 
     /**

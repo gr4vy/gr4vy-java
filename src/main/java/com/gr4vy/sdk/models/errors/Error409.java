@@ -14,7 +14,9 @@ import com.gr4vy.sdk.utils.Blob;
 import com.gr4vy.sdk.utils.LazySingletonValue;
 import com.gr4vy.sdk.utils.Utils;
 import jakarta.annotation.Nullable;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.lang.Deprecated;
 import java.lang.Exception;
 import java.lang.Long;
@@ -26,6 +28,7 @@ import java.net.http.HttpResponse;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 @SuppressWarnings("serial")
@@ -57,6 +60,9 @@ public class Error409 extends Gr4vyError {
         try {
             bytes = Utils.extractByteArrayFromBody(response);
         } catch (Exception e) {
+            if (Utils.isRequestTimeout(e)) {
+                throw new UncheckedIOException((IOException) e);
+            }
             return new Error409(response.statusCode(), null, response, null, e);
         }
         try {
@@ -77,6 +83,12 @@ public class Error409 extends Gr4vyError {
                 .handle((bytes, err) -> {
                     // if a body read error occurs, we want to transform the exception
                     if (err != null) {
+                        Throwable cause = err instanceof CompletionException && err.getCause() != null
+                                ? err.getCause()
+                                : err;
+                        if (Utils.isRequestTimeout(cause)) {
+                            throw new UncheckedIOException((IOException) cause);
+                        }
                         throw new AsyncAPIException(
                                 "Error reading response body: " + err.getMessage(),
                                 response.statusCode(),
