@@ -59,7 +59,7 @@ The samples below show how a published SDK artifact is used:
 
 Gradle:
 ```groovy
-implementation 'com.gr4vy:sdk:2.19.45'
+implementation 'com.gr4vy:sdk:2.19.46'
 ```
 
 Maven:
@@ -67,7 +67,7 @@ Maven:
 <dependency>
     <groupId>com.gr4vy</groupId>
     <artifactId>sdk</artifactId>
-    <version>2.19.45</version>
+    <version>2.19.46</version>
 </dependency>
 ```
 
@@ -432,6 +432,7 @@ Async support is available for:
 
 #### [MerchantAccounts.NetworkTokenEnrollments](docs/sdks/networktokenenrollments/README.md)
 
+* [list](docs/sdks/networktokenenrollments/README.md#list) - List network token enrollments
 * [get](docs/sdks/networktokenenrollments/README.md#get) - Get network token enrollment
 
 #### [MerchantAccounts.ThreeDsConfiguration](docs/sdks/threedsconfiguration/README.md)
