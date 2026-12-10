@@ -4,7 +4,75 @@
 
 ### Available Operations
 
+* [list](#list) - List network token enrollments
 * [get](#get) - Get network token enrollment
+
+## list
+
+List the network token enrollments of a merchant account, newest first.
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="list_network_token_enrollments" method="get" path="/merchant-accounts/{merchant_account_id}/network-token-enrollments" -->
+```java
+package hello.world;
+
+import com.gr4vy.sdk.Gr4vy;
+import com.gr4vy.sdk.models.errors.*;
+import com.gr4vy.sdk.models.operations.ListNetworkTokenEnrollmentsRequest;
+import com.gr4vy.sdk.models.operations.ListNetworkTokenEnrollmentsResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws Exception {
+
+        Gr4vy sdk = Gr4vy.builder()
+                .bearerAuth(System.getenv().getOrDefault("BEARER_AUTH", ""))
+            .build();
+
+        ListNetworkTokenEnrollmentsRequest req = ListNetworkTokenEnrollmentsRequest.builder()
+                .merchantAccountId("merchant-12345")
+                .build();
+
+
+        sdk.merchantAccounts().networkTokenEnrollments().list()
+                .callAsStream()
+                .forEach((ListNetworkTokenEnrollmentsResponse item) -> {
+                   // handle page
+                });
+
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                           | Type                                                                                                | Required                                                                                            | Description                                                                                         |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `request`                                                                                           | [ListNetworkTokenEnrollmentsRequest](../../models/operations/ListNetworkTokenEnrollmentsRequest.md) | :heavy_check_mark:                                                                                  | The request object to use for the request.                                                          |
+
+### Response
+
+**[ListNetworkTokenEnrollmentsResponse](../../models/operations/ListNetworkTokenEnrollmentsResponse.md)**
+
+### Errors
+
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| models/errors/Error400            | 400                               | application/json                  |
+| models/errors/Error401            | 401                               | application/json                  |
+| models/errors/Error403            | 403                               | application/json                  |
+| models/errors/Error404            | 404                               | application/json                  |
+| models/errors/Error405            | 405                               | application/json                  |
+| models/errors/Error409            | 409                               | application/json                  |
+| models/errors/HTTPValidationError | 422                               | application/json                  |
+| models/errors/Error425            | 425                               | application/json                  |
+| models/errors/Error429            | 429                               | application/json                  |
+| models/errors/Error500            | 500                               | application/json                  |
+| models/errors/Error502            | 502                               | application/json                  |
+| models/errors/Error504            | 504                               | application/json                  |
+| models/errors/APIException        | 4XX, 5XX                          | \*/\*                             |
 
 ## get
 

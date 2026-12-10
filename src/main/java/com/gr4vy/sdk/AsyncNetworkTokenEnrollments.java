@@ -6,9 +6,13 @@ package com.gr4vy.sdk;
 import static com.gr4vy.sdk.operations.Operations.AsyncRequestOperation;
 
 import com.gr4vy.sdk.models.operations.GetNetworkTokenEnrollmentRequest;
+import com.gr4vy.sdk.models.operations.ListNetworkTokenEnrollmentsRequest;
 import com.gr4vy.sdk.models.operations.async.GetNetworkTokenEnrollmentRequestBuilder;
 import com.gr4vy.sdk.models.operations.async.GetNetworkTokenEnrollmentResponse;
+import com.gr4vy.sdk.models.operations.async.ListNetworkTokenEnrollmentsRequestBuilder;
+import com.gr4vy.sdk.models.operations.async.ListNetworkTokenEnrollmentsResponse;
 import com.gr4vy.sdk.operations.GetNetworkTokenEnrollment;
+import com.gr4vy.sdk.operations.ListNetworkTokenEnrollments;
 import com.gr4vy.sdk.utils.Headers;
 import com.gr4vy.sdk.utils.Options;
 import java.lang.String;
@@ -33,6 +37,48 @@ public class AsyncNetworkTokenEnrollments {
      */
     public NetworkTokenEnrollments sync() {
         return syncSDK;
+    }
+
+
+    /**
+     * List network token enrollments
+     * 
+     * <p>List the network token enrollments of a merchant account, newest first.
+     * 
+     * @return The async call builder
+     */
+    public ListNetworkTokenEnrollmentsRequestBuilder list() {
+        return new ListNetworkTokenEnrollmentsRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * List network token enrollments
+     * 
+     * <p>List the network token enrollments of a merchant account, newest first.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @return {@code CompletableFuture<ListNetworkTokenEnrollmentsResponse>} - The async response
+     */
+    public CompletableFuture<ListNetworkTokenEnrollmentsResponse> list(ListNetworkTokenEnrollmentsRequest request) {
+        return list(request, Optional.empty());
+    }
+
+    /**
+     * List network token enrollments
+     * 
+     * <p>List the network token enrollments of a merchant account, newest first.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return {@code CompletableFuture<ListNetworkTokenEnrollmentsResponse>} - The async response
+     */
+    public CompletableFuture<ListNetworkTokenEnrollmentsResponse> list(ListNetworkTokenEnrollmentsRequest request, Optional<Options> options) {
+        AsyncRequestOperation<ListNetworkTokenEnrollmentsRequest, ListNetworkTokenEnrollmentsResponse> operation
+              = new ListNetworkTokenEnrollments.Async(
+                                    sdkConfiguration, options, sdkConfiguration.retryScheduler(),
+                                    _headers);
+        return operation.doRequest(request)
+            .thenCompose(operation::handleResponse);
     }
 
 

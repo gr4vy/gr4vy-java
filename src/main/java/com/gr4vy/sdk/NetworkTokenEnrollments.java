@@ -8,7 +8,11 @@ import static com.gr4vy.sdk.operations.Operations.RequestOperation;
 import com.gr4vy.sdk.models.operations.GetNetworkTokenEnrollmentRequest;
 import com.gr4vy.sdk.models.operations.GetNetworkTokenEnrollmentRequestBuilder;
 import com.gr4vy.sdk.models.operations.GetNetworkTokenEnrollmentResponse;
+import com.gr4vy.sdk.models.operations.ListNetworkTokenEnrollmentsRequest;
+import com.gr4vy.sdk.models.operations.ListNetworkTokenEnrollmentsRequestBuilder;
+import com.gr4vy.sdk.models.operations.ListNetworkTokenEnrollmentsResponse;
 import com.gr4vy.sdk.operations.GetNetworkTokenEnrollment;
+import com.gr4vy.sdk.operations.ListNetworkTokenEnrollments;
 import com.gr4vy.sdk.utils.Headers;
 import com.gr4vy.sdk.utils.Options;
 import java.lang.String;
@@ -32,6 +36,46 @@ public class NetworkTokenEnrollments {
      */
     public AsyncNetworkTokenEnrollments async() {
         return asyncSDK;
+    }
+
+    /**
+     * List network token enrollments
+     * 
+     * <p>List the network token enrollments of a merchant account, newest first.
+     * 
+     * @return The call builder
+     */
+    public ListNetworkTokenEnrollmentsRequestBuilder list() {
+        return new ListNetworkTokenEnrollmentsRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * List network token enrollments
+     * 
+     * <p>List the network token enrollments of a merchant account, newest first.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListNetworkTokenEnrollmentsResponse list(ListNetworkTokenEnrollmentsRequest request) {
+        return list(request, Optional.empty());
+    }
+
+    /**
+     * List network token enrollments
+     * 
+     * <p>List the network token enrollments of a merchant account, newest first.
+     * 
+     * @param request The request object containing all the parameters for the API call.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public ListNetworkTokenEnrollmentsResponse list(ListNetworkTokenEnrollmentsRequest request, Optional<Options> options) {
+        RequestOperation<ListNetworkTokenEnrollmentsRequest, ListNetworkTokenEnrollmentsResponse> operation
+              = new ListNetworkTokenEnrollments.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
     }
 
     /**
