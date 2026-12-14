@@ -522,7 +522,8 @@ public class Transactions {
      * @throws RuntimeException subclass if the API call fails
      */
     public CancelTransactionResponse cancel(String transactionId) {
-        return cancel(transactionId, JsonNullable.undefined(), Optional.empty());
+        return cancel(transactionId, JsonNullable.undefined(), JsonNullable.undefined(),
+            Optional.empty());
     }
 
     /**
@@ -533,11 +534,15 @@ public class Transactions {
      * 
      * @param transactionId The ID of the transaction
      * @param merchantAccountId 
+     * @param idempotencyKey A unique key that identifies this request. Providing this header will make this an idempotent request. We recommend using V4 UUIDs, or another random string with enough entropy to avoid collisions.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CancelTransactionResponse cancel(String transactionId, JsonNullable<String> merchantAccountId) {
-        return cancel(transactionId, merchantAccountId, Optional.empty());
+    public CancelTransactionResponse cancel(
+            String transactionId, JsonNullable<String> merchantAccountId,
+            JsonNullable<String> idempotencyKey) {
+        return cancel(transactionId, merchantAccountId, idempotencyKey,
+            Optional.empty());
     }
 
     /**
@@ -548,18 +553,20 @@ public class Transactions {
      * 
      * @param transactionId The ID of the transaction
      * @param merchantAccountId 
+     * @param idempotencyKey A unique key that identifies this request. Providing this header will make this an idempotent request. We recommend using V4 UUIDs, or another random string with enough entropy to avoid collisions.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
     public CancelTransactionResponse cancel(
             String transactionId, JsonNullable<String> merchantAccountId,
-            Optional<Options> options) {
+            JsonNullable<String> idempotencyKey, Optional<Options> options) {
         CancelTransactionRequest request =
             CancelTransactionRequest
                 .builder()
                 .transactionId(transactionId)
                 .merchantAccountId(merchantAccountId)
+                .idempotencyKey(idempotencyKey)
                 .build();
         RequestOperation<CancelTransactionRequest, CancelTransactionResponse> operation
               = new CancelTransaction.Sync(sdkConfiguration, options, _headers);
