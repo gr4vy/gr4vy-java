@@ -21,6 +21,7 @@ public class CancelTransactionRequestBuilder {
 
     private String transactionId;
     private JsonNullable<String> merchantAccountId = JsonNullable.undefined();
+    private JsonNullable<String> idempotencyKey = JsonNullable.undefined();
     private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
@@ -46,6 +47,18 @@ public class CancelTransactionRequestBuilder {
         this.merchantAccountId = merchantAccountId;
         return this;
     }
+
+    public CancelTransactionRequestBuilder idempotencyKey(String idempotencyKey) {
+        Utils.checkNotNull(idempotencyKey, "idempotencyKey");
+        this.idempotencyKey = JsonNullable.of(idempotencyKey);
+        return this;
+    }
+
+    public CancelTransactionRequestBuilder idempotencyKey(JsonNullable<String> idempotencyKey) {
+        Utils.checkNotNull(idempotencyKey, "idempotencyKey");
+        this.idempotencyKey = idempotencyKey;
+        return this;
+    }
                 
     public CancelTransactionRequestBuilder timeout(Duration timeout) {
         Utils.checkNotNull(timeout, "timeout");
@@ -63,7 +76,8 @@ public class CancelTransactionRequestBuilder {
     private CancelTransactionRequest buildRequest() {
 
         CancelTransactionRequest request = new CancelTransactionRequest(transactionId,
-            merchantAccountId);
+            merchantAccountId,
+            idempotencyKey);
 
         return request;
     }

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 5bbaa3a9-baa0-471b-ba6a-13fd88e8c119
 management:
-  docChecksum: 7acd09f00f17f324b71d05e3cf6802e1
+  docChecksum: b4fbbf3ff1a407cc558b0b00e872fe67
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.2
-  generationVersion: 2.970.2
-  releaseVersion: 2.19.48
-  configChecksum: eac4377ac439aa8813704706816557bb
+  speakeasyVersion: 1.814.3
+  generationVersion: 2.973.1
+  releaseVersion: 2.19.49
+  configChecksum: 51f46d0d1e17abf521c36bd8960047d8
   repoURL: https://github.com/gr4vy/gr4vy-java.git
   installationURL: https://github.com/gr4vy/gr4vy-java
   published: true
 persistentEdits:
-  generation_id: b384886f-f1c7-4830-84a3-32817560a473
-  pristine_commit_hash: 6e750c1a70740e1f0a45f69f904308fa1260ca08
-  pristine_tree_hash: 6432c00f46f4f1522ac664ef533f9096019466c1
+  generation_id: f3130295-36cd-457d-a042-f04f780af131
+  pristine_commit_hash: 60291f74a8aa881762b6ce68fc5f6dfe8435cd38
+  pristine_tree_hash: d859eba475cde6acb03e0ebdd439997c439db983
 features:
   java:
     additionalDependencies: 0.1.0
@@ -1875,8 +1875,8 @@ trackedFiles:
     pristine_git_object: 9e02e76d53327526df2b1d6971ca4329636b1b96
   docs/models/operations/CancelTransactionRequest.md:
     id: 1b28cd013a25
-    last_write_checksum: sha1:8554aee022be83ff10e463f014818c04353ec8e2
-    pristine_git_object: 32e5e9fa5033ccdd5a41e6b5aa603271262eed33
+    last_write_checksum: sha1:3d07b3d1cfca5ed12d42d60c46ced6ff7ec66ae3
+    pristine_git_object: 2d455702240a8a2de80d1121597189f09b2f346f
   docs/models/operations/CancelTransactionResponse.md:
     id: f10596eb5375
     last_write_checksum: sha1:abe995fdbcae42c6d71d21a8cc243c17a7d59629
@@ -2995,8 +2995,8 @@ trackedFiles:
     pristine_git_object: ffde19082a6d584ec7b3244cd0045dfc6bf95e37
   docs/sdks/transactions/README.md:
     id: 85592abe3c6b
-    last_write_checksum: sha1:56bd39137e499a18c9db2173d8c817f64c2111b5
-    pristine_git_object: 1a53e6a86f398ecb811c3428ee5e0630a772bebc
+    last_write_checksum: sha1:51cc82a8420aa234dacc59f6896ef32109f4b4ee
+    pristine_git_object: 0ce849a39be63081427f9fffe42ffe0392ba82dd
   docs/sdks/transactionsrefunds/README.md:
     id: c6a0400f5020
     last_write_checksum: sha1:6d1efac19c5e2ea43ed416ef4cc1a3a883db9f0b
@@ -3007,8 +3007,8 @@ trackedFiles:
     pristine_git_object: 15c4e4642f204ccb312d8814155b69e153b4e19b
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:527d3799834d1d8fa0acb3818aec256b341c2124
-    pristine_git_object: b593df4f0e98eab2b0f06a9410535e10d6eedd52
+    last_write_checksum: sha1:d32daf36e182f3b4dd682e706cc33df404153948
+    pristine_git_object: f760bdf8132cd79cfb1ff2fa9489d8225e30a937
   gradlew:
     id: 5bbfa66edb4d
     last_write_checksum: sha1:680217d55865c44c2dbc51b106a01ca14152a615
@@ -3215,8 +3215,8 @@ trackedFiles:
     pristine_git_object: 6251c8c48a32b85bb30162ce71fab189fcbfe4b6
   src/main/java/com/gr4vy/sdk/AsyncTransactions.java:
     id: bf9640b12cf9
-    last_write_checksum: sha1:95714272eb7a846515961489e320545b7730584e
-    pristine_git_object: f1506b413ef2f8100891c8651f3fec471bbc4e58
+    last_write_checksum: sha1:c7250687982618227564d4717d4eb4ac22620153
+    pristine_git_object: 08d3436d03eb0dd44075736ce66a93a5a74e5c45
   src/main/java/com/gr4vy/sdk/AsyncTransactionsRefunds.java:
     id: 25e32812684e
     last_write_checksum: sha1:16dd88055423dc091e83e0ba22c37721155c1dd1
@@ -3351,8 +3351,8 @@ trackedFiles:
     pristine_git_object: cc9f094dc5cdcd37bddf6c5a0bac29d3fd13b7d7
   src/main/java/com/gr4vy/sdk/SDKConfiguration.java:
     id: 73a7edeaca45
-    last_write_checksum: sha1:80dcb9bd35b573b76ed2e38b96f4be78b9546d25
-    pristine_git_object: 2eca784a17ef91473547cf44e68bf788765f0084
+    last_write_checksum: sha1:0ea95480e05e6a6c4289365f69b103a15cbae63e
+    pristine_git_object: 8b9205c2c7d4537b5c67dc9ca062e1518540795b
   src/main/java/com/gr4vy/sdk/SecuritySource.java:
     id: 1b6add6b9b50
     last_write_checksum: sha1:2f365cc823c6243188e83f4df618c9737fcee8bd
@@ -3379,8 +3379,8 @@ trackedFiles:
     pristine_git_object: 94118423e03605b805fac48abdc50d37370bb90a
   src/main/java/com/gr4vy/sdk/Transactions.java:
     id: 3cf11cff6a7f
-    last_write_checksum: sha1:68e4be0b4f3ec98cea9f64b99bb2a617d8c214d4
-    pristine_git_object: 54cefc7adc41bcbd0b81f33555a74048a7cad00d
+    last_write_checksum: sha1:30cb0da1d7d28e65b393743b77733d783af60f52
+    pristine_git_object: 1b7e56e223445c29868a3e2ccdbfae5d639d1d1a
   src/main/java/com/gr4vy/sdk/TransactionsRefunds.java:
     id: cf62b811d59f
     last_write_checksum: sha1:f3d620095370ae84cbeccf4d61d05eef9ff5eb27
@@ -5255,12 +5255,12 @@ trackedFiles:
     pristine_git_object: ffff2b0f57c59d080c4ae4a13620ebaf7056a94f
   src/main/java/com/gr4vy/sdk/models/operations/CancelTransactionRequest.java:
     id: c955ad886519
-    last_write_checksum: sha1:3bfcc1edb346066dac443cf34287de8f2c497d4b
-    pristine_git_object: a5d3631759e340c5f4f521f5182af02ff021e25b
+    last_write_checksum: sha1:9c7a45d0a0ba56bbca1823bfc2c09f5bca9054f5
+    pristine_git_object: b983824fa508ec822077e683402182c4bc0ba03b
   src/main/java/com/gr4vy/sdk/models/operations/CancelTransactionRequestBuilder.java:
     id: 90a1d2b52cf4
-    last_write_checksum: sha1:e33336327fe7361d0b9ba83bd47dc9655d435f54
-    pristine_git_object: 5aaa2075dbf53e5364c775f56b8da44590f1f5a8
+    last_write_checksum: sha1:b1649a99f160600f9170f838bef56bca993a94da
+    pristine_git_object: 80f5e3f8ad1c0746de95fcb10402ac0d4f561b1b
   src/main/java/com/gr4vy/sdk/models/operations/CancelTransactionResponse.java:
     id: 1cd345a82ba8
     last_write_checksum: sha1:cdd7a0b4aa58a6a4ef2261e8eae45103eab812fe
@@ -6727,8 +6727,8 @@ trackedFiles:
     pristine_git_object: ab329790465c3b9191256e06d603107e13f0221c
   src/main/java/com/gr4vy/sdk/models/operations/async/CancelTransactionRequestBuilder.java:
     id: ed5b4739e343
-    last_write_checksum: sha1:024268eb02b42484dc312e3c27dd7edcc74249fb
-    pristine_git_object: 19a942ce7153b67a90c1e11c5ee035d665d0904b
+    last_write_checksum: sha1:fcd716a248b404abfd967abc6ccfb1fd84eb6c20
+    pristine_git_object: e4f58ed554ecfb9cd38d1c9ec0f600196644ab3e
   src/main/java/com/gr4vy/sdk/models/operations/async/CancelTransactionResponse.java:
     id: deec1d7946d7
     last_write_checksum: sha1:81fade1efb5ed00112b80c04ad8bb7b9866c4a0e
@@ -12874,6 +12874,9 @@ examples:
           application/json: {"type": "error", "code": "gateway_timeout", "status": 504, "message": "Request could not be processed"}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: |
+  ## Java SDK Changes:
+  * `gr4vy.transactions.cancel()`:  `request.idempotencyKey` **Added**
 generatedFiles:
   - .gitattributes
   - USAGE.md
