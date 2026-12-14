@@ -9,9 +9,11 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.gr4vy.sdk.utils.Utils;
+import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 
@@ -177,6 +179,27 @@ public class TransactionConnectionOptions {
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("chaseorbital-card")
     private JsonNullable<? extends ChaseOptions> chaseorbitalCard;
+
+    /**
+     * Custom options to be passed to the `custom-custom_push` connector.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("custom-custom_push")
+    private JsonNullable<? extends Map<String, Object>> customCustomPush;
+
+    /**
+     * Custom options to be passed to the `custom-custom_redirect` connector.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("custom-custom_redirect")
+    private JsonNullable<? extends Map<String, Object>> customCustomRedirect;
+
+    /**
+     * Custom options to be passed to the `custom-custom_tokenize` connector.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("custom-custom_tokenize")
+    private JsonNullable<? extends Map<String, Object>> customCustomTokenize;
 
     /**
      * Custom options to be passed to the `cybersource-anti-fraud` connector.
@@ -532,6 +555,9 @@ public class TransactionConnectionOptions {
             @JsonProperty("braintree-card") JsonNullable<? extends BraintreeOptions> braintreeCard,
             @JsonProperty("chaseorbital-bank") JsonNullable<? extends ChaseBankOptions> chaseorbitalBank,
             @JsonProperty("chaseorbital-card") JsonNullable<? extends ChaseOptions> chaseorbitalCard,
+            @JsonProperty("custom-custom_push") JsonNullable<? extends Map<String, Object>> customCustomPush,
+            @JsonProperty("custom-custom_redirect") JsonNullable<? extends Map<String, Object>> customCustomRedirect,
+            @JsonProperty("custom-custom_tokenize") JsonNullable<? extends Map<String, Object>> customCustomTokenize,
             @JsonProperty("cybersource-anti-fraud") JsonNullable<? extends CybersourceAntiFraudOptions> cybersourceAntiFraud,
             @JsonProperty("cybersource-card") JsonNullable<? extends CybersourceCardOptions> cybersourceCard,
             @JsonProperty("cybersource-ideal") JsonNullable<? extends CybersourceOptions> cybersourceIdeal,
@@ -602,6 +628,9 @@ public class TransactionConnectionOptions {
         Utils.checkNotNull(braintreeCard, "braintreeCard");
         Utils.checkNotNull(chaseorbitalBank, "chaseorbitalBank");
         Utils.checkNotNull(chaseorbitalCard, "chaseorbitalCard");
+        Utils.checkNotNull(customCustomPush, "customCustomPush");
+        Utils.checkNotNull(customCustomRedirect, "customCustomRedirect");
+        Utils.checkNotNull(customCustomTokenize, "customCustomTokenize");
         Utils.checkNotNull(cybersourceAntiFraud, "cybersourceAntiFraud");
         Utils.checkNotNull(cybersourceCard, "cybersourceCard");
         Utils.checkNotNull(cybersourceIdeal, "cybersourceIdeal");
@@ -672,6 +701,9 @@ public class TransactionConnectionOptions {
         this.braintreeCard = braintreeCard;
         this.chaseorbitalBank = chaseorbitalBank;
         this.chaseorbitalCard = chaseorbitalCard;
+        this.customCustomPush = customCustomPush;
+        this.customCustomRedirect = customCustomRedirect;
+        this.customCustomTokenize = customCustomTokenize;
         this.cybersourceAntiFraud = cybersourceAntiFraud;
         this.cybersourceCard = cybersourceCard;
         this.cybersourceIdeal = cybersourceIdeal;
@@ -723,6 +755,7 @@ public class TransactionConnectionOptions {
     
     public TransactionConnectionOptions() {
         this(JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
+            JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
@@ -954,6 +987,33 @@ public class TransactionConnectionOptions {
     @JsonIgnore
     public JsonNullable<ChaseOptions> chaseorbitalCard() {
         return (JsonNullable<ChaseOptions>) chaseorbitalCard;
+    }
+
+    /**
+     * Custom options to be passed to the `custom-custom_push` connector.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public JsonNullable<Map<String, Object>> customCustomPush() {
+        return (JsonNullable<Map<String, Object>>) customCustomPush;
+    }
+
+    /**
+     * Custom options to be passed to the `custom-custom_redirect` connector.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public JsonNullable<Map<String, Object>> customCustomRedirect() {
+        return (JsonNullable<Map<String, Object>>) customCustomRedirect;
+    }
+
+    /**
+     * Custom options to be passed to the `custom-custom_tokenize` connector.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public JsonNullable<Map<String, Object>> customCustomTokenize() {
+        return (JsonNullable<Map<String, Object>>) customCustomTokenize;
     }
 
     /**
@@ -1797,6 +1857,60 @@ public class TransactionConnectionOptions {
     public TransactionConnectionOptions withChaseorbitalCard(JsonNullable<? extends ChaseOptions> chaseorbitalCard) {
         Utils.checkNotNull(chaseorbitalCard, "chaseorbitalCard");
         this.chaseorbitalCard = chaseorbitalCard;
+        return this;
+    }
+
+    /**
+     * Custom options to be passed to the `custom-custom_push` connector.
+     */
+    public TransactionConnectionOptions withCustomCustomPush(Map<String, Object> customCustomPush) {
+        Utils.checkNotNull(customCustomPush, "customCustomPush");
+        this.customCustomPush = JsonNullable.of(customCustomPush);
+        return this;
+    }
+
+    /**
+     * Custom options to be passed to the `custom-custom_push` connector.
+     */
+    public TransactionConnectionOptions withCustomCustomPush(JsonNullable<? extends Map<String, Object>> customCustomPush) {
+        Utils.checkNotNull(customCustomPush, "customCustomPush");
+        this.customCustomPush = customCustomPush;
+        return this;
+    }
+
+    /**
+     * Custom options to be passed to the `custom-custom_redirect` connector.
+     */
+    public TransactionConnectionOptions withCustomCustomRedirect(Map<String, Object> customCustomRedirect) {
+        Utils.checkNotNull(customCustomRedirect, "customCustomRedirect");
+        this.customCustomRedirect = JsonNullable.of(customCustomRedirect);
+        return this;
+    }
+
+    /**
+     * Custom options to be passed to the `custom-custom_redirect` connector.
+     */
+    public TransactionConnectionOptions withCustomCustomRedirect(JsonNullable<? extends Map<String, Object>> customCustomRedirect) {
+        Utils.checkNotNull(customCustomRedirect, "customCustomRedirect");
+        this.customCustomRedirect = customCustomRedirect;
+        return this;
+    }
+
+    /**
+     * Custom options to be passed to the `custom-custom_tokenize` connector.
+     */
+    public TransactionConnectionOptions withCustomCustomTokenize(Map<String, Object> customCustomTokenize) {
+        Utils.checkNotNull(customCustomTokenize, "customCustomTokenize");
+        this.customCustomTokenize = JsonNullable.of(customCustomTokenize);
+        return this;
+    }
+
+    /**
+     * Custom options to be passed to the `custom-custom_tokenize` connector.
+     */
+    public TransactionConnectionOptions withCustomCustomTokenize(JsonNullable<? extends Map<String, Object>> customCustomTokenize) {
+        Utils.checkNotNull(customCustomTokenize, "customCustomTokenize");
+        this.customCustomTokenize = customCustomTokenize;
         return this;
     }
 
@@ -2679,6 +2793,9 @@ public class TransactionConnectionOptions {
             Utils.enhancedDeepEquals(this.braintreeCard, other.braintreeCard) &&
             Utils.enhancedDeepEquals(this.chaseorbitalBank, other.chaseorbitalBank) &&
             Utils.enhancedDeepEquals(this.chaseorbitalCard, other.chaseorbitalCard) &&
+            Utils.enhancedDeepEquals(this.customCustomPush, other.customCustomPush) &&
+            Utils.enhancedDeepEquals(this.customCustomRedirect, other.customCustomRedirect) &&
+            Utils.enhancedDeepEquals(this.customCustomTokenize, other.customCustomTokenize) &&
             Utils.enhancedDeepEquals(this.cybersourceAntiFraud, other.cybersourceAntiFraud) &&
             Utils.enhancedDeepEquals(this.cybersourceCard, other.cybersourceCard) &&
             Utils.enhancedDeepEquals(this.cybersourceIdeal, other.cybersourceIdeal) &&
@@ -2738,7 +2855,8 @@ public class TransactionConnectionOptions {
             adyenPaypay, adyenPix, adyenSepa,
             adyenSeveneleven, adyenSofort, adyenSwish,
             adyenVipps, affirmAffirm, braintreeCard,
-            chaseorbitalBank, chaseorbitalCard, cybersourceAntiFraud,
+            chaseorbitalBank, chaseorbitalCard, customCustomPush,
+            customCustomRedirect, customCustomTokenize, cybersourceAntiFraud,
             cybersourceCard, cybersourceIdeal, cybersourceKcp,
             dlocalCard, dlocalNequi, dlocalUpi,
             dlocalPix, dlocalGcash, ecommpayCard,
@@ -2783,6 +2901,9 @@ public class TransactionConnectionOptions {
                 "braintreeCard", braintreeCard,
                 "chaseorbitalBank", chaseorbitalBank,
                 "chaseorbitalCard", chaseorbitalCard,
+                "customCustomPush", customCustomPush,
+                "customCustomRedirect", customCustomRedirect,
+                "customCustomTokenize", customCustomTokenize,
                 "cybersourceAntiFraud", cybersourceAntiFraud,
                 "cybersourceCard", cybersourceCard,
                 "cybersourceIdeal", cybersourceIdeal,
@@ -2880,6 +3001,12 @@ public class TransactionConnectionOptions {
         private JsonNullable<? extends ChaseBankOptions> chaseorbitalBank = JsonNullable.undefined();
 
         private JsonNullable<? extends ChaseOptions> chaseorbitalCard = JsonNullable.undefined();
+
+        private JsonNullable<? extends Map<String, Object>> customCustomPush = JsonNullable.undefined();
+
+        private JsonNullable<? extends Map<String, Object>> customCustomRedirect = JsonNullable.undefined();
+
+        private JsonNullable<? extends Map<String, Object>> customCustomTokenize = JsonNullable.undefined();
 
         private JsonNullable<? extends CybersourceAntiFraudOptions> cybersourceAntiFraud = JsonNullable.undefined();
 
@@ -3415,6 +3542,63 @@ public class TransactionConnectionOptions {
         public Builder chaseorbitalCard(JsonNullable<? extends ChaseOptions> chaseorbitalCard) {
             Utils.checkNotNull(chaseorbitalCard, "chaseorbitalCard");
             this.chaseorbitalCard = chaseorbitalCard;
+            return this;
+        }
+
+
+        /**
+         * Custom options to be passed to the `custom-custom_push` connector.
+         */
+        public Builder customCustomPush(Map<String, Object> customCustomPush) {
+            Utils.checkNotNull(customCustomPush, "customCustomPush");
+            this.customCustomPush = JsonNullable.of(customCustomPush);
+            return this;
+        }
+
+        /**
+         * Custom options to be passed to the `custom-custom_push` connector.
+         */
+        public Builder customCustomPush(JsonNullable<? extends Map<String, Object>> customCustomPush) {
+            Utils.checkNotNull(customCustomPush, "customCustomPush");
+            this.customCustomPush = customCustomPush;
+            return this;
+        }
+
+
+        /**
+         * Custom options to be passed to the `custom-custom_redirect` connector.
+         */
+        public Builder customCustomRedirect(Map<String, Object> customCustomRedirect) {
+            Utils.checkNotNull(customCustomRedirect, "customCustomRedirect");
+            this.customCustomRedirect = JsonNullable.of(customCustomRedirect);
+            return this;
+        }
+
+        /**
+         * Custom options to be passed to the `custom-custom_redirect` connector.
+         */
+        public Builder customCustomRedirect(JsonNullable<? extends Map<String, Object>> customCustomRedirect) {
+            Utils.checkNotNull(customCustomRedirect, "customCustomRedirect");
+            this.customCustomRedirect = customCustomRedirect;
+            return this;
+        }
+
+
+        /**
+         * Custom options to be passed to the `custom-custom_tokenize` connector.
+         */
+        public Builder customCustomTokenize(Map<String, Object> customCustomTokenize) {
+            Utils.checkNotNull(customCustomTokenize, "customCustomTokenize");
+            this.customCustomTokenize = JsonNullable.of(customCustomTokenize);
+            return this;
+        }
+
+        /**
+         * Custom options to be passed to the `custom-custom_tokenize` connector.
+         */
+        public Builder customCustomTokenize(JsonNullable<? extends Map<String, Object>> customCustomTokenize) {
+            Utils.checkNotNull(customCustomTokenize, "customCustomTokenize");
+            this.customCustomTokenize = customCustomTokenize;
             return this;
         }
 
@@ -4321,7 +4505,8 @@ public class TransactionConnectionOptions {
                 adyenPaypay, adyenPix, adyenSepa,
                 adyenSeveneleven, adyenSofort, adyenSwish,
                 adyenVipps, affirmAffirm, braintreeCard,
-                chaseorbitalBank, chaseorbitalCard, cybersourceAntiFraud,
+                chaseorbitalBank, chaseorbitalCard, customCustomPush,
+                customCustomRedirect, customCustomTokenize, cybersourceAntiFraud,
                 cybersourceCard, cybersourceIdeal, cybersourceKcp,
                 dlocalCard, dlocalNequi, dlocalUpi,
                 dlocalPix, dlocalGcash, ecommpayCard,

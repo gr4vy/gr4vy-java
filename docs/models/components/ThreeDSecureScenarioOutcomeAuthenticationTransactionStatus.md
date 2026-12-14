@@ -24,4 +24,5 @@ ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus custom = ThreeDSecure
 | `R`       | R         |
 | `U`       | U         |
 | `C`       | C         |
+| `I`       | I         |
 | `TIMEOUT` | timeout   |

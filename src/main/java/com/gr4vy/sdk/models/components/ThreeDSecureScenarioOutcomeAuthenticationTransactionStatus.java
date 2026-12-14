@@ -31,6 +31,7 @@ public class ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus {
     public static final ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus R = new ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus("R");
     public static final ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus U = new ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus("U");
     public static final ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus C = new ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus("C");
+    public static final ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus I = new ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus("I");
     public static final ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus TIMEOUT = new ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus("timeout");
 
     // This map will grow whenever a Color gets created with a new
@@ -111,6 +112,7 @@ public class ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus {
         map.put("R", R);
         map.put("U", U);
         map.put("C", C);
+        map.put("I", I);
         map.put("timeout", TIMEOUT);
         return map;
     }
@@ -123,6 +125,7 @@ public class ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus {
         map.put("R", ThreeDSecureScenarioOutcomeAuthenticationTransactionStatusEnum.R);
         map.put("U", ThreeDSecureScenarioOutcomeAuthenticationTransactionStatusEnum.U);
         map.put("C", ThreeDSecureScenarioOutcomeAuthenticationTransactionStatusEnum.C);
+        map.put("I", ThreeDSecureScenarioOutcomeAuthenticationTransactionStatusEnum.I);
         map.put("timeout", ThreeDSecureScenarioOutcomeAuthenticationTransactionStatusEnum.TIMEOUT);
         return map;
     }
@@ -136,6 +139,7 @@ public class ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus {
         R("R"),
         U("U"),
         C("C"),
+        I("I"),
         TIMEOUT("timeout"),;
 
         private final String value;

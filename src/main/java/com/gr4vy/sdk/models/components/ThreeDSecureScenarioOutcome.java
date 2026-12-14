@@ -28,7 +28,7 @@ public class ThreeDSecureScenarioOutcome {
     private ThreeDSecureScenarioOutcomeAuthentication authentication;
 
     /**
-     * 3DS result value. Required if authentication status is "C".
+     * 3DS result value. Required if authentication status is "C", ignored otherwise.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("result")
@@ -66,7 +66,7 @@ public class ThreeDSecureScenarioOutcome {
     }
 
     /**
-     * 3DS result value. Required if authentication status is "C".
+     * 3DS result value. Required if authentication status is "C", ignored otherwise.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -104,7 +104,7 @@ public class ThreeDSecureScenarioOutcome {
     }
 
     /**
-     * 3DS result value. Required if authentication status is "C".
+     * 3DS result value. Required if authentication status is "C", ignored otherwise.
      */
     public ThreeDSecureScenarioOutcome withResult(ThreeDSecureScenarioOutcomeResult result) {
         Utils.checkNotNull(result, "result");
@@ -113,7 +113,7 @@ public class ThreeDSecureScenarioOutcome {
     }
 
     /**
-     * 3DS result value. Required if authentication status is "C".
+     * 3DS result value. Required if authentication status is "C", ignored otherwise.
      */
     public ThreeDSecureScenarioOutcome withResult(JsonNullable<? extends ThreeDSecureScenarioOutcomeResult> result) {
         Utils.checkNotNull(result, "result");
@@ -191,7 +191,7 @@ public class ThreeDSecureScenarioOutcome {
 
 
         /**
-         * 3DS result value. Required if authentication status is "C".
+         * 3DS result value. Required if authentication status is "C", ignored otherwise.
          */
         public Builder result(ThreeDSecureScenarioOutcomeResult result) {
             Utils.checkNotNull(result, "result");
@@ -200,7 +200,7 @@ public class ThreeDSecureScenarioOutcome {
         }
 
         /**
-         * 3DS result value. Required if authentication status is "C".
+         * 3DS result value. Required if authentication status is "C", ignored otherwise.
          */
         public Builder result(JsonNullable<? extends ThreeDSecureScenarioOutcomeResult> result) {
             Utils.checkNotNull(result, "result");
