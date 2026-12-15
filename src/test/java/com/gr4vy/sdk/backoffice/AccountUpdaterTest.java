@@ -9,7 +9,7 @@ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 import com.gr4vy.sdk.Gr4vy;
 import com.gr4vy.sdk.models.components.AccountUpdaterJobCreate;
-import com.gr4vy.sdk.models.operations.Body;
+import com.gr4vy.sdk.models.operations.CreatePaymentMethodBody;
 import com.gr4vy.sdk.util.Fixtures;
 import com.gr4vy.sdk.util.Harness;
 import com.gr4vy.sdk.util.Reaches;
@@ -28,7 +28,7 @@ class AccountUpdaterTest {
         Gr4vy client = Harness.client();
 
         String id = client.paymentMethods().create()
-                .requestBody(Body.of(Fixtures.approvingCard()))
+                .requestBody(CreatePaymentMethodBody.of(Fixtures.approvingCard()))
                 .call()
                 .paymentMethod()
                 .orElseThrow(() -> new IllegalStateException("stored card create returned no body"))
