@@ -5,15 +5,15 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 2.19.51
-  configChecksum: 318619d2a81c18ff9acf03b62500018a
+  releaseVersion: 2.20.0
+  configChecksum: dcbb8a6a53d579e2db4543630574dbf9
   repoURL: https://github.com/gr4vy/gr4vy-java.git
   installationURL: https://github.com/gr4vy/gr4vy-java
   published: true
 persistentEdits:
-  generation_id: 161d6055-14b5-45a1-a363-df98ed8b6e7b
-  pristine_commit_hash: e1364edd59ab83d3010f09f8611f086a0ad005b0
-  pristine_tree_hash: 74ffb5cc032bd0c9d99758f33a9aa33f70491393
+  generation_id: 04f3685f-77c9-4b57-9d4d-da40a3235ea5
+  pristine_commit_hash: 6e3a4f2de5f04e2cd03e495716ee06584de83b18
+  pristine_tree_hash: 27cc73fa5e0a4863a4a3ebadb3d0b793b3cc9e15
 features:
   java:
     additionalDependencies: 0.1.0
@@ -3039,8 +3039,8 @@ trackedFiles:
     pristine_git_object: 15c4e4642f204ccb312d8814155b69e153b4e19b
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:a76e2fcb9c2930f4886a807627097da424c01957
-    pristine_git_object: 17f1549633b6c59bc79ffaf9b2604a272187c5f8
+    last_write_checksum: sha1:693b6b34fdd5877ba6b6cc5c6c870942c73e4e47
+    pristine_git_object: 81c6343d84072e1732f1d1126b770629e1d1edc9
   gradlew:
     id: 5bbfa66edb4d
     last_write_checksum: sha1:680217d55865c44c2dbc51b106a01ca14152a615
@@ -3383,8 +3383,8 @@ trackedFiles:
     pristine_git_object: cc9f094dc5cdcd37bddf6c5a0bac29d3fd13b7d7
   src/main/java/com/gr4vy/sdk/SDKConfiguration.java:
     id: 73a7edeaca45
-    last_write_checksum: sha1:5500d41f879a518eb178d1f1e82b7b779fae9889
-    pristine_git_object: 8fefa0e992a4c2573881ef8bdbfcd1e5d1ed6351
+    last_write_checksum: sha1:d1710a524cb4215ed71dca1ca510a004b65a5f46
+    pristine_git_object: e35445f6a13b8013324ce2020f4729ebf3f32699
   src/main/java/com/gr4vy/sdk/SecuritySource.java:
     id: 1b6add6b9b50
     last_write_checksum: sha1:2f365cc823c6243188e83f4df618c9737fcee8bd
@@ -12997,8 +12997,15 @@ examples:
 examplesVersion: 1.0.2
 generatedTests: {}
 releaseNotes: |
+  ## Breaking changes:
+  * `com.gr4vy.sdk.models.operations.Body` is renamed to `CreatePaymentMethodBody`. Update the import where you call `gr4vy.paymentMethods().create()`.
+
   ## Java SDK Changes:
   * `gr4vy.merchantAccounts.networkTokenEnrollments.create()`: **Added**
+  * `gr4vy.transactions.create()`: `request.transactionCreate.connectionOptions` **Changed**
+  * `gr4vy.transactions.update()`: `request.transactionUpdate.connectionOptions` **Changed**
+  * `gr4vy.paymentLinks.create()`: `request.paymentLinkCreate.connectionOptions` **Changed**
+  * `gr4vy.threeDsScenarios`: `outcome.authentication.transactionStatus.enum(i)` **Added**
 generatedFiles:
   - .gitattributes
   - USAGE.md

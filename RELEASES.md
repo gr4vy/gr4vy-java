@@ -2676,6 +2676,6 @@ Based on:
 - OpenAPI Doc  
 - Speakeasy CLI 1.814.4 (2.973.3) https://github.com/speakeasy-api/speakeasy
 ### Generated
-- [java v2.19.51] .
+- [java v2.20.0] .
 ### Releases
-- [Maven Central v2.19.51] https://central.sonatype.com/artifact/com.gr4vy/sdk/2.19.51 - .
+- [Maven Central v2.20.0] https://central.sonatype.com/artifact/com.gr4vy/sdk/2.20.0 - .
