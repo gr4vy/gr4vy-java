@@ -26,6 +26,15 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # The Gradle cache key. The first job to finish saves the cache for every job
+  # and it is never updated, so each job that uses it must resolve everything the
+  # tests need. ci.yaml is in the key so that changing a command starts a new one.
+  GRADLE_CACHE_FILES: |
+    **/*.gradle
+    **/gradle-wrapper.properties
+    .github/workflows/ci.yaml
+
 jobs:
   # Compile every source + test on each Java version. No key needed, so this
   # also protects fork PRs and catches generation drift before the live suite.
@@ -45,8 +54,10 @@ jobs:
           distribution: corretto
           java-version: ${{ matrix.java }}
           cache: gradle
+          cache-dependency-path: ${{ env.GRADLE_CACHE_FILES }}
       - name: Compile main + test sources
-        run: ./gradlew compileJava compileTestJava --console=plain
+        # The test dry run runs nothing; it downloads the test runtime libraries.
+        run: ./gradlew compileJava compileTestJava test --test-dry-run --console=plain
 
   # Dependency-light unit tests (JWT auth + webhook signatures) across the full
   # Java matrix. These never touch the network, so they run without a key.
@@ -66,6 +77,7 @@ jobs:
           distribution: corretto
           java-version: ${{ matrix.java }}
           cache: gradle
+          cache-dependency-path: ${{ env.GRADLE_CACHE_FILES }}
       - name: Run offline unit tests
         run: ./gradlew test --tests "com.gr4vy.sdk.AuthTest" --tests "com.gr4vy.sdk.WebhooksTest" --console=plain
 
@@ -92,6 +104,7 @@ jobs:
           distribution: corretto
           java-version: 21
           cache: gradle
+          cache-dependency-path: ${{ env.GRADLE_CACHE_FILES }}
       - name: Require signing key
         # Without a key the harness would silently skip, masking a missing secret.
         env:
