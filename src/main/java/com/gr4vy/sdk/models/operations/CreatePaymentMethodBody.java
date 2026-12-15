@@ -22,49 +22,49 @@ import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
 
-@JsonDeserialize(using = Body._Deserializer.class)
-public class Body {
+@JsonDeserialize(using = CreatePaymentMethodBody._Deserializer.class)
+public class CreatePaymentMethodBody {
 
     @JsonValue
     private final TypedObject value;
     
-    private Body(TypedObject value) {
+    private CreatePaymentMethodBody(TypedObject value) {
         this.value = value;
     }
 
-    public static Body of(CardPaymentMethodCreate value) {
+    public static CreatePaymentMethodBody of(CardPaymentMethodCreate value) {
         Utils.checkNotNull(value, "value");
-        return new Body(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
+        return new CreatePaymentMethodBody(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
     }
 
-    public static Body of(RedirectPaymentMethodCreate value) {
+    public static CreatePaymentMethodBody of(RedirectPaymentMethodCreate value) {
         Utils.checkNotNull(value, "value");
-        return new Body(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
+        return new CreatePaymentMethodBody(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
     }
 
-    public static Body of(CheckoutSessionPaymentMethodCreate value) {
+    public static CreatePaymentMethodBody of(CheckoutSessionPaymentMethodCreate value) {
         Utils.checkNotNull(value, "value");
-        return new Body(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
+        return new CreatePaymentMethodBody(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
     }
 
-    public static Body of(PlaidPaymentMethodCreate value) {
+    public static CreatePaymentMethodBody of(PlaidPaymentMethodCreate value) {
         Utils.checkNotNull(value, "value");
-        return new Body(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
+        return new CreatePaymentMethodBody(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
     }
 
-    public static Body of(ACHBankPaymentMethodCreate value) {
+    public static CreatePaymentMethodBody of(ACHBankPaymentMethodCreate value) {
         Utils.checkNotNull(value, "value");
-        return new Body(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
+        return new CreatePaymentMethodBody(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
     }
 
-    public static Body of(BACSBankPaymentMethodCreate value) {
+    public static CreatePaymentMethodBody of(BACSBankPaymentMethodCreate value) {
         Utils.checkNotNull(value, "value");
-        return new Body(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
+        return new CreatePaymentMethodBody(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
     }
 
-    public static Body of(SEPABankPaymentMethodCreate value) {
+    public static CreatePaymentMethodBody of(SEPABankPaymentMethodCreate value) {
         Utils.checkNotNull(value, "value");
-        return new Body(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
+        return new CreatePaymentMethodBody(TypedObject.of(value, JsonShape.DEFAULT, new TypeReference<>(){}));
     }
     
     /**
@@ -102,7 +102,7 @@ public class Body {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        Body other = (Body) o;
+        CreatePaymentMethodBody other = (CreatePaymentMethodBody) o;
         return Utils.enhancedDeepEquals(this.value.value(), other.value.value());
     }
     
@@ -112,10 +112,10 @@ public class Body {
     }
     
     @SuppressWarnings("serial")
-    public static final class _Deserializer extends OneOfDeserializer<Body> {
+    public static final class _Deserializer extends OneOfDeserializer<CreatePaymentMethodBody> {
 
         public _Deserializer() {
-            super(Body.class, false,
+            super(CreatePaymentMethodBody.class, false,
                   TypeReferenceWithShape.of(new TypeReference<CardPaymentMethodCreate>() {}, JsonShape.DEFAULT),
                   TypeReferenceWithShape.of(new TypeReference<RedirectPaymentMethodCreate>() {}, JsonShape.DEFAULT),
                   TypeReferenceWithShape.of(new TypeReference<CheckoutSessionPaymentMethodCreate>() {}, JsonShape.DEFAULT),
@@ -128,7 +128,7 @@ public class Body {
     
     @Override
     public String toString() {
-        return Utils.toString(Body.class,
+        return Utils.toString(CreatePaymentMethodBody.class,
                 "value", value);
     }
 

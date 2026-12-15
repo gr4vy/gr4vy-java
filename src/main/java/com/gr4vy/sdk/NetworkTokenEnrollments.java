@@ -5,12 +5,17 @@ package com.gr4vy.sdk;
 
 import static com.gr4vy.sdk.operations.Operations.RequestOperation;
 
+import com.gr4vy.sdk.models.operations.CreateNetworkTokenEnrollmentBody;
+import com.gr4vy.sdk.models.operations.CreateNetworkTokenEnrollmentRequest;
+import com.gr4vy.sdk.models.operations.CreateNetworkTokenEnrollmentRequestBuilder;
+import com.gr4vy.sdk.models.operations.CreateNetworkTokenEnrollmentResponse;
 import com.gr4vy.sdk.models.operations.GetNetworkTokenEnrollmentRequest;
 import com.gr4vy.sdk.models.operations.GetNetworkTokenEnrollmentRequestBuilder;
 import com.gr4vy.sdk.models.operations.GetNetworkTokenEnrollmentResponse;
 import com.gr4vy.sdk.models.operations.ListNetworkTokenEnrollmentsRequest;
 import com.gr4vy.sdk.models.operations.ListNetworkTokenEnrollmentsRequestBuilder;
 import com.gr4vy.sdk.models.operations.ListNetworkTokenEnrollmentsResponse;
+import com.gr4vy.sdk.operations.CreateNetworkTokenEnrollment;
 import com.gr4vy.sdk.operations.GetNetworkTokenEnrollment;
 import com.gr4vy.sdk.operations.ListNetworkTokenEnrollments;
 import com.gr4vy.sdk.utils.Headers;
@@ -36,6 +41,62 @@ public class NetworkTokenEnrollments {
      */
     public AsyncNetworkTokenEnrollments async() {
         return asyncSDK;
+    }
+
+    /**
+     * Create network token enrollment
+     * 
+     * <p>Enroll a merchant account with a card scheme for network tokens. A rejection or timeout from the
+     * provider is not an HTTP error: the enrollment is returned with a `failed` status and an
+     * `error_code`.
+     * 
+     * @return The call builder
+     */
+    public CreateNetworkTokenEnrollmentRequestBuilder create() {
+        return new CreateNetworkTokenEnrollmentRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Create network token enrollment
+     * 
+     * <p>Enroll a merchant account with a card scheme for network tokens. A rejection or timeout from the
+     * provider is not an HTTP error: the enrollment is returned with a `failed` status and an
+     * `error_code`.
+     * 
+     * @param merchantAccountId The ID of the merchant account.
+     * @param requestBody 
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateNetworkTokenEnrollmentResponse create(String merchantAccountId, CreateNetworkTokenEnrollmentBody requestBody) {
+        return create(merchantAccountId, requestBody, Optional.empty());
+    }
+
+    /**
+     * Create network token enrollment
+     * 
+     * <p>Enroll a merchant account with a card scheme for network tokens. A rejection or timeout from the
+     * provider is not an HTTP error: the enrollment is returned with a `failed` status and an
+     * `error_code`.
+     * 
+     * @param merchantAccountId The ID of the merchant account.
+     * @param requestBody 
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public CreateNetworkTokenEnrollmentResponse create(
+            String merchantAccountId, CreateNetworkTokenEnrollmentBody requestBody,
+            Optional<Options> options) {
+        CreateNetworkTokenEnrollmentRequest request =
+            CreateNetworkTokenEnrollmentRequest
+                .builder()
+                .merchantAccountId(merchantAccountId)
+                .requestBody(requestBody)
+                .build();
+        RequestOperation<CreateNetworkTokenEnrollmentRequest, CreateNetworkTokenEnrollmentResponse> operation
+              = new CreateNetworkTokenEnrollment.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
     }
 
     /**

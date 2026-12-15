@@ -4,8 +4,78 @@
 
 ### Available Operations
 
+* [create](#create) - Create network token enrollment
 * [list](#list) - List network token enrollments
 * [get](#get) - Get network token enrollment
+
+## create
+
+Enroll a merchant account with a card scheme for network tokens. A rejection or timeout from the provider is not an HTTP error: the enrollment is returned with a `failed` status and an `error_code`.
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="create_network_token_enrollment" method="post" path="/merchant-accounts/{merchant_account_id}/network-token-enrollments" -->
+```java
+package hello.world;
+
+import com.gr4vy.sdk.Gr4vy;
+import com.gr4vy.sdk.models.components.MastercardNetworkTokenEnrollmentCreate;
+import com.gr4vy.sdk.models.errors.*;
+import com.gr4vy.sdk.models.operations.CreateNetworkTokenEnrollmentResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws Exception {
+
+        Gr4vy sdk = Gr4vy.builder()
+                .bearerAuth(System.getenv().getOrDefault("BEARER_AUTH", ""))
+            .build();
+
+        CreateNetworkTokenEnrollmentResponse res = sdk.merchantAccounts().networkTokenEnrollments().create()
+                .merchantAccountId("merchant-12345")
+                .requestBody(MastercardNetworkTokenEnrollmentCreate.builder()
+                    .legalName("Example Brand Ltd")
+                    .displayName("Example Brand")
+                    .websiteUrl("https://www.example.com")
+                    .build())
+                .call();
+
+        if (res.networkTokenEnrollment().isPresent()) {
+            System.out.println(res.networkTokenEnrollment().get());
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                       | Type                                                                                            | Required                                                                                        | Description                                                                                     | Example                                                                                         |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `merchantAccountId`                                                                             | *String*                                                                                        | :heavy_check_mark:                                                                              | The ID of the merchant account.                                                                 | merchant-12345                                                                                  |
+| `requestBody`                                                                                   | [CreateNetworkTokenEnrollmentBody](../../models/operations/CreateNetworkTokenEnrollmentBody.md) | :heavy_check_mark:                                                                              | N/A                                                                                             |                                                                                                 |
+
+### Response
+
+**[CreateNetworkTokenEnrollmentResponse](../../models/operations/CreateNetworkTokenEnrollmentResponse.md)**
+
+### Errors
+
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| models/errors/Error400            | 400                               | application/json                  |
+| models/errors/Error401            | 401                               | application/json                  |
+| models/errors/Error403            | 403                               | application/json                  |
+| models/errors/Error404            | 404                               | application/json                  |
+| models/errors/Error405            | 405                               | application/json                  |
+| models/errors/Error409            | 409                               | application/json                  |
+| models/errors/HTTPValidationError | 422                               | application/json                  |
+| models/errors/Error425            | 425                               | application/json                  |
+| models/errors/Error429            | 429                               | application/json                  |
+| models/errors/Error500            | 500                               | application/json                  |
+| models/errors/Error502            | 502                               | application/json                  |
+| models/errors/Error504            | 504                               | application/json                  |
+| models/errors/APIException        | 4XX, 5XX                          | \*/\*                             |
 
 ## list
 

@@ -21,12 +21,12 @@ public class CreatePaymentMethodRequest {
 
 
     @SpeakeasyMetadata("request:mediaType=application/json")
-    private Body requestBody;
+    private CreatePaymentMethodBody requestBody;
 
     @JsonCreator
     public CreatePaymentMethodRequest(
             JsonNullable<String> merchantAccountId,
-            Body requestBody) {
+            CreatePaymentMethodBody requestBody) {
         Utils.checkNotNull(merchantAccountId, "merchantAccountId");
         Utils.checkNotNull(requestBody, "requestBody");
         this.merchantAccountId = merchantAccountId;
@@ -34,7 +34,7 @@ public class CreatePaymentMethodRequest {
     }
     
     public CreatePaymentMethodRequest(
-            Body requestBody) {
+            CreatePaymentMethodBody requestBody) {
         this(JsonNullable.undefined(), requestBody);
     }
 
@@ -47,7 +47,7 @@ public class CreatePaymentMethodRequest {
     }
 
     @JsonIgnore
-    public Body requestBody() {
+    public CreatePaymentMethodBody requestBody() {
         return requestBody;
     }
 
@@ -74,7 +74,7 @@ public class CreatePaymentMethodRequest {
         return this;
     }
 
-    public CreatePaymentMethodRequest withRequestBody(Body requestBody) {
+    public CreatePaymentMethodRequest withRequestBody(CreatePaymentMethodBody requestBody) {
         Utils.checkNotNull(requestBody, "requestBody");
         this.requestBody = requestBody;
         return this;
@@ -112,7 +112,7 @@ public class CreatePaymentMethodRequest {
 
         private JsonNullable<String> merchantAccountId = JsonNullable.undefined();
 
-        private Body requestBody;
+        private CreatePaymentMethodBody requestBody;
 
         private Builder() {
           // force use of static builder() method
@@ -138,7 +138,7 @@ public class CreatePaymentMethodRequest {
         }
 
 
-        public Builder requestBody(Body requestBody) {
+        public Builder requestBody(CreatePaymentMethodBody requestBody) {
             Utils.checkNotNull(requestBody, "requestBody");
             this.requestBody = requestBody;
             return this;

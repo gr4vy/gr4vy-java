@@ -18,7 +18,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 public class CreatePaymentMethodRequestBuilder {
 
     private JsonNullable<String> merchantAccountId = JsonNullable.undefined();
-    private Body requestBody;
+    private CreatePaymentMethodBody requestBody;
     private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
@@ -39,7 +39,7 @@ public class CreatePaymentMethodRequestBuilder {
         return this;
     }
 
-    public CreatePaymentMethodRequestBuilder requestBody(Body requestBody) {
+    public CreatePaymentMethodRequestBuilder requestBody(CreatePaymentMethodBody requestBody) {
         Utils.checkNotNull(requestBody, "requestBody");
         this.requestBody = requestBody;
         return this;
