@@ -6,7 +6,7 @@ package com.gr4vy.sdk;
 import static com.gr4vy.sdk.operations.Operations.AsyncRequestOperation;
 
 import com.gr4vy.sdk.models.components.PaymentMethodUpdate;
-import com.gr4vy.sdk.models.operations.Body;
+import com.gr4vy.sdk.models.operations.CreatePaymentMethodBody;
 import com.gr4vy.sdk.models.operations.CreatePaymentMethodRequest;
 import com.gr4vy.sdk.models.operations.DeletePaymentMethodRequest;
 import com.gr4vy.sdk.models.operations.DetokenizePaymentMethodRequest;
@@ -132,7 +132,7 @@ public class AsyncPaymentMethods {
      * @param requestBody 
      * @return {@code CompletableFuture<CreatePaymentMethodResponse>} - The async response
      */
-    public CompletableFuture<CreatePaymentMethodResponse> create(Body requestBody) {
+    public CompletableFuture<CreatePaymentMethodResponse> create(CreatePaymentMethodBody requestBody) {
         return create(JsonNullable.undefined(), requestBody, Optional.empty());
     }
 
@@ -145,7 +145,7 @@ public class AsyncPaymentMethods {
      * @param requestBody 
      * @return {@code CompletableFuture<CreatePaymentMethodResponse>} - The async response
      */
-    public CompletableFuture<CreatePaymentMethodResponse> create(JsonNullable<String> merchantAccountId, Body requestBody) {
+    public CompletableFuture<CreatePaymentMethodResponse> create(JsonNullable<String> merchantAccountId, CreatePaymentMethodBody requestBody) {
         return create(merchantAccountId, requestBody, Optional.empty());
     }
 
@@ -160,7 +160,7 @@ public class AsyncPaymentMethods {
      * @return {@code CompletableFuture<CreatePaymentMethodResponse>} - The async response
      */
     public CompletableFuture<CreatePaymentMethodResponse> create(
-            JsonNullable<String> merchantAccountId, Body requestBody,
+            JsonNullable<String> merchantAccountId, CreatePaymentMethodBody requestBody,
             Optional<Options> options) {
         CreatePaymentMethodRequest request =
             CreatePaymentMethodRequest

@@ -6,7 +6,7 @@ package com.gr4vy.sdk;
 import static com.gr4vy.sdk.operations.Operations.RequestOperation;
 
 import com.gr4vy.sdk.models.components.PaymentMethodUpdate;
-import com.gr4vy.sdk.models.operations.Body;
+import com.gr4vy.sdk.models.operations.CreatePaymentMethodBody;
 import com.gr4vy.sdk.models.operations.CreatePaymentMethodRequest;
 import com.gr4vy.sdk.models.operations.CreatePaymentMethodRequestBuilder;
 import com.gr4vy.sdk.models.operations.CreatePaymentMethodResponse;
@@ -129,7 +129,7 @@ public class PaymentMethods {
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreatePaymentMethodResponse create(Body requestBody) {
+    public CreatePaymentMethodResponse create(CreatePaymentMethodBody requestBody) {
         return create(JsonNullable.undefined(), requestBody, Optional.empty());
     }
 
@@ -143,7 +143,7 @@ public class PaymentMethods {
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreatePaymentMethodResponse create(JsonNullable<String> merchantAccountId, Body requestBody) {
+    public CreatePaymentMethodResponse create(JsonNullable<String> merchantAccountId, CreatePaymentMethodBody requestBody) {
         return create(merchantAccountId, requestBody, Optional.empty());
     }
 
@@ -159,7 +159,7 @@ public class PaymentMethods {
      * @throws RuntimeException subclass if the API call fails
      */
     public CreatePaymentMethodResponse create(
-            JsonNullable<String> merchantAccountId, Body requestBody,
+            JsonNullable<String> merchantAccountId, CreatePaymentMethodBody requestBody,
             Optional<Options> options) {
         CreatePaymentMethodRequest request =
             CreatePaymentMethodRequest

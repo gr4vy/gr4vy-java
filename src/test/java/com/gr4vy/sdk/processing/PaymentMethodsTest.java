@@ -12,7 +12,7 @@ import com.gr4vy.sdk.models.components.NetworkTokenCreate;
 import com.gr4vy.sdk.models.components.PaymentMethod;
 import com.gr4vy.sdk.models.components.PaymentMethodUpdate;
 import com.gr4vy.sdk.models.components.PaymentServiceTokenCreate;
-import com.gr4vy.sdk.models.operations.Body;
+import com.gr4vy.sdk.models.operations.CreatePaymentMethodBody;
 import com.gr4vy.sdk.models.operations.CreatePaymentMethodResponse;
 import com.gr4vy.sdk.util.Fixtures;
 import com.gr4vy.sdk.util.Harness;
@@ -27,7 +27,7 @@ class PaymentMethodsTest {
 
     private static String storeCard(Gr4vy client) throws Exception {
         CreatePaymentMethodResponse res = client.paymentMethods().create()
-                .requestBody(Body.of(Fixtures.approvingCard()))
+                .requestBody(CreatePaymentMethodBody.of(Fixtures.approvingCard()))
                 .call();
         PaymentMethod pm = res.paymentMethod().orElseThrow();
         String id = pm.id();

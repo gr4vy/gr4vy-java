@@ -23,10 +23,10 @@ import com.gr4vy.sdk.models.components.TransactionCreate;
 import com.gr4vy.sdk.models.components.TransactionCreatePaymentMethod;
 import com.gr4vy.sdk.models.components.TransactionEvents;
 import com.gr4vy.sdk.models.components.TransactionStatus;
-import com.gr4vy.sdk.models.operations.Body;
 import com.gr4vy.sdk.models.operations.CaptureTransactionRequest;
 import com.gr4vy.sdk.models.operations.CaptureTransactionResponse;
 import com.gr4vy.sdk.models.operations.CreateCheckoutSessionResponse;
+import com.gr4vy.sdk.models.operations.CreatePaymentMethodBody;
 import com.gr4vy.sdk.models.operations.CreatePaymentMethodResponse;
 import com.gr4vy.sdk.models.operations.CreateTransactionResponse;
 import com.gr4vy.sdk.models.operations.GetTransactionCaptureResponse;
@@ -52,7 +52,7 @@ class TransactionLifecycleTest {
 
         // 1. Store a card as a reusable payment method.
         CreatePaymentMethodResponse pmRes = client.paymentMethods().create()
-                .requestBody(Body.of(Fixtures.approvingCard()))
+                .requestBody(CreatePaymentMethodBody.of(Fixtures.approvingCard()))
                 .call();
         PaymentMethod method = pmRes.paymentMethod().orElseThrow();
         String methodId = method.id();

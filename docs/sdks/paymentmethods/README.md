@@ -95,7 +95,7 @@ package hello.world;
 import com.gr4vy.sdk.Gr4vy;
 import com.gr4vy.sdk.models.components.CheckoutSessionPaymentMethodCreate;
 import com.gr4vy.sdk.models.errors.*;
-import com.gr4vy.sdk.models.operations.Body;
+import com.gr4vy.sdk.models.operations.CreatePaymentMethodBody;
 import com.gr4vy.sdk.models.operations.CreatePaymentMethodResponse;
 import java.lang.Exception;
 
@@ -109,7 +109,7 @@ public class Application {
             .build();
 
         CreatePaymentMethodResponse res = sdk.paymentMethods().create()
-                .requestBody(Body.of(CheckoutSessionPaymentMethodCreate.builder()
+                .requestBody(CreatePaymentMethodBody.of(CheckoutSessionPaymentMethodCreate.builder()
                     .id("4137b1cf-39ac-42a8-bad6-1c680d5dab6b")
                     .build()))
                 .call();
@@ -123,10 +123,10 @@ public class Application {
 
 ### Parameters
 
-| Parameter                                               | Type                                                    | Required                                                | Description                                             |
-| ------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
-| `merchantAccountId`                                     | *JsonNullable\<String>*                                 | :heavy_minus_sign:                                      | The ID of the merchant account to use for this request. |
-| `requestBody`                                           | [Body](../../models/operations/Body.md)                 | :heavy_check_mark:                                      | N/A                                                     |
+| Parameter                                                                     | Type                                                                          | Required                                                                      | Description                                                                   |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `merchantAccountId`                                                           | *JsonNullable\<String>*                                                       | :heavy_minus_sign:                                                            | The ID of the merchant account to use for this request.                       |
+| `requestBody`                                                                 | [CreatePaymentMethodBody](../../models/operations/CreatePaymentMethodBody.md) | :heavy_check_mark:                                                            | N/A                                                                           |
 
 ### Response
 
