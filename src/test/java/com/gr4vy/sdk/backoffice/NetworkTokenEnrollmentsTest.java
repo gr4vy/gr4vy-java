@@ -1,7 +1,5 @@
 package com.gr4vy.sdk.backoffice;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
@@ -13,18 +11,18 @@ import com.gr4vy.sdk.util.Harness;
 import com.gr4vy.sdk.util.Reaches;
 
 /**
- * E2E coverage for the network token enrollment endpoints. Create sends an
- * {@code http://} website, which the API rejects before it contacts the card
- * scheme, so the test never enrolls a merchant.
+ * E2E coverage for the network token enrollment endpoints. The feature is off in
+ * the sandbox, so they answer 403. Create sends an {@code http://} website, so the
+ * test never enrolls a merchant if it is turned on.
  */
 class NetworkTokenEnrollmentsTest {
 
     @Test
     @EnabledIfEnvironmentVariable(named = "E2E", matches = "true")
-    void list() throws Exception {
+    void list() {
         Gr4vy client = Harness.client();
         String maid = Harness.merchant().merchantAccountId;
-        assertNotNull(client.merchantAccounts().networkTokenEnrollments().list()
+        Reaches.reaches("network_token_enrollments.list", () -> client.merchantAccounts().networkTokenEnrollments().list()
                 .request(ListNetworkTokenEnrollmentsRequest.builder()
                         .merchantAccountId(maid)
                         .build())
