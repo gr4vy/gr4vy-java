@@ -468,6 +468,13 @@ public class TransactionConnectionOptions {
     private JsonNullable<? extends StripeOptions> stripeAffirm;
 
     /**
+     * Custom options to be passed to the `stripe-bancontact` connector.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("stripe-bancontact")
+    private JsonNullable<? extends StripeOptions> stripeBancontact;
+
+    /**
      * Custom options to be passed to the `stripe-card` connector.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -596,6 +603,7 @@ public class TransactionConnectionOptions {
             @JsonProperty("riskified-anti-fraud") JsonNullable<? extends RiskifiedAntiFraudOptions> riskifiedAntiFraud,
             @JsonProperty("ryft-card") JsonNullable<? extends RyftCardOptions> ryftCard,
             @JsonProperty("stripe-affirm") JsonNullable<? extends StripeOptions> stripeAffirm,
+            @JsonProperty("stripe-bancontact") JsonNullable<? extends StripeOptions> stripeBancontact,
             @JsonProperty("stripe-card") JsonNullable<? extends StripeCardOptions> stripeCard,
             @JsonProperty("stripe-klarna") JsonNullable<? extends StripeOptions> stripeKlarna,
             @JsonProperty("stripe-onelink") JsonNullable<? extends StripeOptions> stripeOnelink,
@@ -669,6 +677,7 @@ public class TransactionConnectionOptions {
         Utils.checkNotNull(riskifiedAntiFraud, "riskifiedAntiFraud");
         Utils.checkNotNull(ryftCard, "ryftCard");
         Utils.checkNotNull(stripeAffirm, "stripeAffirm");
+        Utils.checkNotNull(stripeBancontact, "stripeBancontact");
         Utils.checkNotNull(stripeCard, "stripeCard");
         Utils.checkNotNull(stripeKlarna, "stripeKlarna");
         Utils.checkNotNull(stripeOnelink, "stripeOnelink");
@@ -742,6 +751,7 @@ public class TransactionConnectionOptions {
         this.riskifiedAntiFraud = riskifiedAntiFraud;
         this.ryftCard = ryftCard;
         this.stripeAffirm = stripeAffirm;
+        this.stripeBancontact = stripeBancontact;
         this.stripeCard = stripeCard;
         this.stripeKlarna = stripeKlarna;
         this.stripeOnelink = stripeOnelink;
@@ -778,7 +788,7 @@ public class TransactionConnectionOptions {
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
-            JsonNullable.undefined());
+            JsonNullable.undefined(), JsonNullable.undefined());
     }
 
     /**
@@ -1356,6 +1366,15 @@ public class TransactionConnectionOptions {
     @JsonIgnore
     public JsonNullable<StripeOptions> stripeAffirm() {
         return (JsonNullable<StripeOptions>) stripeAffirm;
+    }
+
+    /**
+     * Custom options to be passed to the `stripe-bancontact` connector.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public JsonNullable<StripeOptions> stripeBancontact() {
+        return (JsonNullable<StripeOptions>) stripeBancontact;
     }
 
     /**
@@ -2599,6 +2618,24 @@ public class TransactionConnectionOptions {
     }
 
     /**
+     * Custom options to be passed to the `stripe-bancontact` connector.
+     */
+    public TransactionConnectionOptions withStripeBancontact(StripeOptions stripeBancontact) {
+        Utils.checkNotNull(stripeBancontact, "stripeBancontact");
+        this.stripeBancontact = JsonNullable.of(stripeBancontact);
+        return this;
+    }
+
+    /**
+     * Custom options to be passed to the `stripe-bancontact` connector.
+     */
+    public TransactionConnectionOptions withStripeBancontact(JsonNullable<? extends StripeOptions> stripeBancontact) {
+        Utils.checkNotNull(stripeBancontact, "stripeBancontact");
+        this.stripeBancontact = stripeBancontact;
+        return this;
+    }
+
+    /**
      * Custom options to be passed to the `stripe-card` connector.
      */
     public TransactionConnectionOptions withStripeCard(StripeCardOptions stripeCard) {
@@ -2834,6 +2871,7 @@ public class TransactionConnectionOptions {
             Utils.enhancedDeepEquals(this.riskifiedAntiFraud, other.riskifiedAntiFraud) &&
             Utils.enhancedDeepEquals(this.ryftCard, other.ryftCard) &&
             Utils.enhancedDeepEquals(this.stripeAffirm, other.stripeAffirm) &&
+            Utils.enhancedDeepEquals(this.stripeBancontact, other.stripeBancontact) &&
             Utils.enhancedDeepEquals(this.stripeCard, other.stripeCard) &&
             Utils.enhancedDeepEquals(this.stripeKlarna, other.stripeKlarna) &&
             Utils.enhancedDeepEquals(this.stripeOnelink, other.stripeOnelink) &&
@@ -2869,10 +2907,10 @@ public class TransactionConnectionOptions {
             nuveiPse, oxxoOxxo, paypalPaypal,
             paypalPaypaldirectorder, paypalPaypalpaylater, powertranzCard,
             repayBank, riskifiedAntiFraud, ryftCard,
-            stripeAffirm, stripeCard, stripeKlarna,
-            stripeOnelink, stripeStripe, travelhubCard,
-            trustlyTrustly, worldpayvapCard, wpayEverydaypay,
-            wpayPayto);
+            stripeAffirm, stripeBancontact, stripeCard,
+            stripeKlarna, stripeOnelink, stripeStripe,
+            travelhubCard, trustlyTrustly, worldpayvapCard,
+            wpayEverydaypay, wpayPayto);
     }
     
     @Override
@@ -2942,6 +2980,7 @@ public class TransactionConnectionOptions {
                 "riskifiedAntiFraud", riskifiedAntiFraud,
                 "ryftCard", ryftCard,
                 "stripeAffirm", stripeAffirm,
+                "stripeBancontact", stripeBancontact,
                 "stripeCard", stripeCard,
                 "stripeKlarna", stripeKlarna,
                 "stripeOnelink", stripeOnelink,
@@ -3083,6 +3122,8 @@ public class TransactionConnectionOptions {
         private JsonNullable<? extends RyftCardOptions> ryftCard = JsonNullable.undefined();
 
         private JsonNullable<? extends StripeOptions> stripeAffirm = JsonNullable.undefined();
+
+        private JsonNullable<? extends StripeOptions> stripeBancontact = JsonNullable.undefined();
 
         private JsonNullable<? extends StripeCardOptions> stripeCard = JsonNullable.undefined();
 
@@ -4326,6 +4367,25 @@ public class TransactionConnectionOptions {
 
 
         /**
+         * Custom options to be passed to the `stripe-bancontact` connector.
+         */
+        public Builder stripeBancontact(StripeOptions stripeBancontact) {
+            Utils.checkNotNull(stripeBancontact, "stripeBancontact");
+            this.stripeBancontact = JsonNullable.of(stripeBancontact);
+            return this;
+        }
+
+        /**
+         * Custom options to be passed to the `stripe-bancontact` connector.
+         */
+        public Builder stripeBancontact(JsonNullable<? extends StripeOptions> stripeBancontact) {
+            Utils.checkNotNull(stripeBancontact, "stripeBancontact");
+            this.stripeBancontact = stripeBancontact;
+            return this;
+        }
+
+
+        /**
          * Custom options to be passed to the `stripe-card` connector.
          */
         public Builder stripeCard(StripeCardOptions stripeCard) {
@@ -4519,10 +4579,10 @@ public class TransactionConnectionOptions {
                 nuveiPse, oxxoOxxo, paypalPaypal,
                 paypalPaypaldirectorder, paypalPaypalpaylater, powertranzCard,
                 repayBank, riskifiedAntiFraud, ryftCard,
-                stripeAffirm, stripeCard, stripeKlarna,
-                stripeOnelink, stripeStripe, travelhubCard,
-                trustlyTrustly, worldpayvapCard, wpayEverydaypay,
-                wpayPayto);
+                stripeAffirm, stripeBancontact, stripeCard,
+                stripeKlarna, stripeOnelink, stripeStripe,
+                travelhubCard, trustlyTrustly, worldpayvapCard,
+                wpayEverydaypay, wpayPayto);
         }
 
     }
