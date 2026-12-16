@@ -28,7 +28,7 @@ targets:
         sourceRevisionDigest: sha256:9cc57932e13c24a9848bf693c0bcc6da4793a8832ab7948f18863a2456cf42f7
         sourceBlobDigest: sha256:c6e10b7c63e30a2bab5892efa133a91ccf985921ab19461f533035be2b27eee9
         codeSamplesNamespace: openapi-java-code-samples
-        codeSamplesRevisionDigest: sha256:d47beee4033b55698a72bf15d10f6e7daf939e0947c96bc7ee47d5aa75b4f8f9
+        codeSamplesRevisionDigest: sha256:4c7d26016254187a350675b69de12db6b9c0b09fc5be929066ccd5cd8bfc94fb
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
