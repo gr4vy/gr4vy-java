@@ -12,13 +12,24 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.gr4vy.sdk.models.operations.CreateNetworkTokenEnrollmentBody;
 import com.gr4vy.sdk.utils.LazySingletonValue;
 import com.gr4vy.sdk.utils.Utils;
+import java.lang.Boolean;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
+import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 
 public class VisaNetworkTokenEnrollmentCreate implements CreateNetworkTokenEnrollmentBody {
+    /**
+     * Accept a registration that already exists with the card scheme, whoever registered it, instead of
+     * failing with `already_registered`. For Visa, the enrollment then succeeds straight away; for
+     * Mastercard, the existing program is updated with the details sent.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("accept_existing_registration")
+    private Optional<Boolean> acceptExistingRegistration;
+
     /**
      * The card scheme to enroll the merchant account with.
      */
@@ -78,6 +89,7 @@ public class VisaNetworkTokenEnrollmentCreate implements CreateNetworkTokenEnrol
 
     @JsonCreator
     public VisaNetworkTokenEnrollmentCreate(
+            @JsonProperty("accept_existing_registration") Optional<Boolean> acceptExistingRegistration,
             @JsonProperty("legal_name") String legalName,
             @JsonProperty("website_url") String websiteUrl,
             @JsonProperty("city") String city,
@@ -86,6 +98,7 @@ public class VisaNetworkTokenEnrollmentCreate implements CreateNetworkTokenEnrol
             @JsonProperty("business_identification") JsonNullable<? extends NetworkTokenEnrollmentBusinessIdentification> businessIdentification,
             @JsonProperty("acquirer") JsonNullable<? extends NetworkTokenEnrollmentAcquirer> acquirer,
             @JsonProperty("payment_app_name") String paymentAppName) {
+        Utils.checkNotNull(acceptExistingRegistration, "acceptExistingRegistration");
         Utils.checkNotNull(legalName, "legalName");
         Utils.checkNotNull(websiteUrl, "websiteUrl");
         Utils.checkNotNull(city, "city");
@@ -94,6 +107,7 @@ public class VisaNetworkTokenEnrollmentCreate implements CreateNetworkTokenEnrol
         Utils.checkNotNull(businessIdentification, "businessIdentification");
         Utils.checkNotNull(acquirer, "acquirer");
         Utils.checkNotNull(paymentAppName, "paymentAppName");
+        this.acceptExistingRegistration = acceptExistingRegistration;
         this.scheme = Builder._SINGLETON_VALUE_Scheme.value();
         this.legalName = legalName;
         this.websiteUrl = websiteUrl;
@@ -112,9 +126,19 @@ public class VisaNetworkTokenEnrollmentCreate implements CreateNetworkTokenEnrol
             String country,
             String contactEmail,
             String paymentAppName) {
-        this(legalName, websiteUrl, city,
-            country, contactEmail, JsonNullable.undefined(),
-            JsonNullable.undefined(), paymentAppName);
+        this(Optional.empty(), legalName, websiteUrl,
+            city, country, contactEmail,
+            JsonNullable.undefined(), JsonNullable.undefined(), paymentAppName);
+    }
+
+    /**
+     * Accept a registration that already exists with the card scheme, whoever registered it, instead of
+     * failing with `already_registered`. For Visa, the enrollment then succeeds straight away; for
+     * Mastercard, the existing program is updated with the details sent.
+     */
+    @JsonIgnore
+    public Optional<Boolean> acceptExistingRegistration() {
+        return acceptExistingRegistration;
     }
 
     /**
@@ -197,6 +221,29 @@ public class VisaNetworkTokenEnrollmentCreate implements CreateNetworkTokenEnrol
         return new Builder();
     }
 
+
+    /**
+     * Accept a registration that already exists with the card scheme, whoever registered it, instead of
+     * failing with `already_registered`. For Visa, the enrollment then succeeds straight away; for
+     * Mastercard, the existing program is updated with the details sent.
+     */
+    public VisaNetworkTokenEnrollmentCreate withAcceptExistingRegistration(boolean acceptExistingRegistration) {
+        Utils.checkNotNull(acceptExistingRegistration, "acceptExistingRegistration");
+        this.acceptExistingRegistration = Optional.ofNullable(acceptExistingRegistration);
+        return this;
+    }
+
+
+    /**
+     * Accept a registration that already exists with the card scheme, whoever registered it, instead of
+     * failing with `already_registered`. For Visa, the enrollment then succeeds straight away; for
+     * Mastercard, the existing program is updated with the details sent.
+     */
+    public VisaNetworkTokenEnrollmentCreate withAcceptExistingRegistration(Optional<Boolean> acceptExistingRegistration) {
+        Utils.checkNotNull(acceptExistingRegistration, "acceptExistingRegistration");
+        this.acceptExistingRegistration = acceptExistingRegistration;
+        return this;
+    }
 
     /**
      * The merchant's legal name.
@@ -300,6 +347,7 @@ public class VisaNetworkTokenEnrollmentCreate implements CreateNetworkTokenEnrol
         }
         VisaNetworkTokenEnrollmentCreate other = (VisaNetworkTokenEnrollmentCreate) o;
         return 
+            Utils.enhancedDeepEquals(this.acceptExistingRegistration, other.acceptExistingRegistration) &&
             Utils.enhancedDeepEquals(this.scheme, other.scheme) &&
             Utils.enhancedDeepEquals(this.legalName, other.legalName) &&
             Utils.enhancedDeepEquals(this.websiteUrl, other.websiteUrl) &&
@@ -314,14 +362,16 @@ public class VisaNetworkTokenEnrollmentCreate implements CreateNetworkTokenEnrol
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            scheme, legalName, websiteUrl,
-            city, country, contactEmail,
-            businessIdentification, acquirer, paymentAppName);
+            acceptExistingRegistration, scheme, legalName,
+            websiteUrl, city, country,
+            contactEmail, businessIdentification, acquirer,
+            paymentAppName);
     }
     
     @Override
     public String toString() {
         return Utils.toString(VisaNetworkTokenEnrollmentCreate.class,
+                "acceptExistingRegistration", acceptExistingRegistration,
                 "scheme", scheme,
                 "legalName", legalName,
                 "websiteUrl", websiteUrl,
@@ -335,6 +385,8 @@ public class VisaNetworkTokenEnrollmentCreate implements CreateNetworkTokenEnrol
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
+
+        private Optional<Boolean> acceptExistingRegistration;
 
         private String legalName;
 
@@ -354,6 +406,29 @@ public class VisaNetworkTokenEnrollmentCreate implements CreateNetworkTokenEnrol
 
         private Builder() {
           // force use of static builder() method
+        }
+
+
+        /**
+         * Accept a registration that already exists with the card scheme, whoever registered it, instead of
+         * failing with `already_registered`. For Visa, the enrollment then succeeds straight away; for
+         * Mastercard, the existing program is updated with the details sent.
+         */
+        public Builder acceptExistingRegistration(boolean acceptExistingRegistration) {
+            Utils.checkNotNull(acceptExistingRegistration, "acceptExistingRegistration");
+            this.acceptExistingRegistration = Optional.ofNullable(acceptExistingRegistration);
+            return this;
+        }
+
+        /**
+         * Accept a registration that already exists with the card scheme, whoever registered it, instead of
+         * failing with `already_registered`. For Visa, the enrollment then succeeds straight away; for
+         * Mastercard, the existing program is updated with the details sent.
+         */
+        public Builder acceptExistingRegistration(Optional<Boolean> acceptExistingRegistration) {
+            Utils.checkNotNull(acceptExistingRegistration, "acceptExistingRegistration");
+            this.acceptExistingRegistration = acceptExistingRegistration;
+            return this;
         }
 
 
@@ -457,13 +532,22 @@ public class VisaNetworkTokenEnrollmentCreate implements CreateNetworkTokenEnrol
         }
 
         public VisaNetworkTokenEnrollmentCreate build() {
+            if (acceptExistingRegistration == null) {
+                acceptExistingRegistration = _SINGLETON_VALUE_AcceptExistingRegistration.value();
+            }
 
             return new VisaNetworkTokenEnrollmentCreate(
-                legalName, websiteUrl, city,
-                country, contactEmail, businessIdentification,
-                acquirer, paymentAppName);
+                acceptExistingRegistration, legalName, websiteUrl,
+                city, country, contactEmail,
+                businessIdentification, acquirer, paymentAppName);
         }
 
+
+        private static final LazySingletonValue<Optional<Boolean>> _SINGLETON_VALUE_AcceptExistingRegistration =
+                new LazySingletonValue<>(
+                        "accept_existing_registration",
+                        "false",
+                        new TypeReference<Optional<Boolean>>() {});
 
         private static final LazySingletonValue<String> _SINGLETON_VALUE_Scheme =
                 new LazySingletonValue<>(
