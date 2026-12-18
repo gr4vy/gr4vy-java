@@ -55,6 +55,30 @@ jobs:
           set_version: ${{ github.event.inputs.set_version }}
           enable_sdk_changelog: true
 
+      # Speakeasy bumps the patch version for every API change. This labels its
+      # PR minor when the changes add, remove or break something, and Speakeasy
+      # takes the label when it runs again.
+      - name: Pick the version bump
+        id: bump
+        uses: gr4vy/sdk-release/version-bump@a1ef42fe40672dac6d41bcfaad78be9a7db6a1e5
+        with:
+          sdk: java
+          token: ${{ steps.app.outputs.token }}
+
+      - name: Generate the SDK again with that bump
+        if: steps.bump.outputs.regenerate == 'true'
+        uses: speakeasy-api/sdk-generation-action@cd98f1a34dd76e2f14b6adfa48ea661fb44bceef # v15.61.0
+        with:
+          speakeasy_version: latest
+          github_access_token: ${{ steps.app.outputs.token }}
+          pr_creation_pat: ${{ steps.app.outputs.token }}
+          speakeasy_api_key: ${{ secrets.SPEAKEASY_API_KEY }}
+          mode: pr
+          target: java
+          force: true
+          set_version: ${{ github.event.inputs.set_version }}
+          enable_sdk_changelog: true
+
   notify:
     needs: generate
     runs-on: ubuntu-latest
