@@ -22,7 +22,7 @@ jobs:
       pr: ${{ steps.bot.outputs.pr }}
     steps:
       - id: bot
-        uses: gr4vy/sdk-release/release-bot@1e90009a9f666d4d825e6923398011d10d91d491
+        uses: gr4vy/sdk-release/release-bot@9909204285f82e26eeea6cc020b224c35791724d
         with:
           sdk: java
           run-id: ${{ github.event.workflow_run.id }}

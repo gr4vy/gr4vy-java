@@ -60,7 +60,7 @@ jobs:
       # takes the label when it runs again.
       - name: Pick the version bump
         id: bump
-        uses: gr4vy/sdk-release/version-bump@a1ef42fe40672dac6d41bcfaad78be9a7db6a1e5
+        uses: gr4vy/sdk-release/version-bump@9909204285f82e26eeea6cc020b224c35791724d
         with:
           sdk: java
           token: ${{ steps.app.outputs.token }}
