@@ -144,7 +144,7 @@ jobs:
           } > release-notes.md
 
       - name: Add a summary to the release notes
-        uses: gr4vy/sdk-release/release-notes@418473dddf7065e288d67854b31f95a994792157
+        uses: gr4vy/sdk-release/release-notes@61788a0d52105b3465082b4ef5a87aee54e4a08b
         with:
           file: release-notes.md
 
