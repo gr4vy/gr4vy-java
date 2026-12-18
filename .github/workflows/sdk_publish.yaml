@@ -143,8 +143,11 @@ jobs:
             yq -r '.releaseNotes // ""' .speakeasy/gen.lock
           } > release-notes.md
 
+      # A failed summary must not hold back a release: it publishes with
+      # Speakeasy's notes only, and the summary can be backfilled later.
       - name: Add a summary to the release notes
-        uses: gr4vy/sdk-release/release-notes@61788a0d52105b3465082b4ef5a87aee54e4a08b
+        continue-on-error: true
+        uses: gr4vy/sdk-release/release-notes@dbc37b15851a8b98c0191cf14d2faf358ce494ae
         with:
           file: release-notes.md
 
